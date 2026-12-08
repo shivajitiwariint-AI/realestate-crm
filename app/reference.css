@@ -597,3 +597,11 @@
   .reference-login .sign-in-badge-dot, .reference-login .reference-brand-mark, .reference-login .sign-in-hero-title span, .reference-login .sign-in-hero-pills li, .reference-login .sign-in-demo button, .reference-login .sign-in-tools button, .reference-login .sign-in-form .sign-in-button:disabled { animation: none; }
 }
 
+/* Login — company self-registration switch */
+.reference-login .sign-in-switch { margin: 2px 0 0; text-align: center; font-size: 13.5px; font-weight: 400; color: #9db4cf; letter-spacing: normal; text-transform: none; }
+.reference-login .sign-in-switch button { border: 0; background: transparent; padding: 0; color: #56d9ce; font-size: inherit; font-weight: 600; cursor: pointer; }
+.reference-login .sign-in-switch button:hover { color: #a5f3fc; text-decoration: underline; background: transparent; transform: none; }
+/* Login — compact registration form */
+.reference-login .sign-in-register-form { gap: 10px; }
+.reference-login .sign-in-register-form input { height: 44px; }
+

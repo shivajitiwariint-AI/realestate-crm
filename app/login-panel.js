@@ -57,6 +57,22 @@ export function LoginPanel({busy,error,onSignIn}) {
   const [tool,setTool]=useState(null);
   const [username,setUsername]=useState('admin@example.test');
   const [password,setPassword]=useState('EstateDemo2026');
+  const [mode,setMode]=useState('login');
+  const [regBusy,setRegBusy]=useState(false);
+  const [regError,setRegError]=useState('');
+  const submitRegister=async event=>{
+    event.preventDefault();
+    const f=Object.fromEntries(new FormData(event.currentTarget));
+    const payload={name:f.companyName,code:f.code,address1:f.address1,city:f.city||'',adminName:f.adminName,adminEmail:f.adminEmail,adminPassword:f.adminPassword,confirmPassword:f.confirmPassword};
+    setRegBusy(true);setRegError('');
+    try{
+      const res=await fetch('/api/register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+      const data=await res.json().catch(()=>({}));
+      if(!res.ok)throw new Error(data.error||'Registration failed');
+      onSignIn({email:payload.adminEmail,password:payload.adminPassword});
+    }catch(e){ setRegError(e.message||'Registration failed'); }
+    finally{ setRegBusy(false); }
+  };
   return <main className="reference-login">
     <section className="sign-in-layout" aria-labelledby="sign-in-title">
       <div className="sign-in-hero">
@@ -70,25 +86,38 @@ export function LoginPanel({busy,error,onSignIn}) {
       </div>
       <div className="sign-in-box">
         <p className="sign-in-brand sign-in-box-brand"><img className="reference-brand-mark" src="/medhavya-mark.svg" alt="" width="36" height="36"/>{siteName.slice(0,-3)}<span className="sign-in-brand-accent">{siteName.slice(-3)}</span></p>
-        <h1 id="sign-in-title">Welcome back</h1>
-        <p className="sign-in-subtitle">Sign in to continue to <span>{siteName}</span></p>
-        {error&&<div className="error" role="alert">{error}</div>}
-        <form className="sign-in-form" onSubmit={event=>{
+        <h1 id="sign-in-title">{mode==='register'?'Create your company':'Welcome back'}</h1>
+        <p className="sign-in-subtitle">{mode==='register'?<>Register a new company workspace for <span>{siteName}</span></>:<>Sign in to continue to <span>{siteName}</span></>}</p>
+        {(mode==='register'?regError:error)&&<div className="error" role="alert">{mode==='register'?regError:error}</div>}
+        {mode==='login' ? <form key="login" className="sign-in-form" onSubmit={event=>{
           event.preventDefault();
           onSignIn(Object.fromEntries(new FormData(event.currentTarget)));
         }}>
           <label>Username<input id="login-user" name="email" type="text" maxLength={190} required autoComplete="username" value={username} onChange={event=>setUsername(event.target.value)}/></label>
           <label>Password<input id="login-password" name="password" type="password" required autoComplete="current-password" value={password} onChange={event=>setPassword(event.target.value)}/></label>
           <button className="sign-in-button" disabled={busy}>{busy?'Signing in…':'Sign in →'}</button>
+          <p className="sign-in-switch">New company? <button type="button" onClick={()=>{setMode('register');setRegError('');}}>Create your company account</button></p>
         </form>
-        <div className="sign-in-demo">
+        : <form key="register" className="sign-in-form sign-in-register-form" onSubmit={submitRegister}>
+          <label>Company name<input name="companyName" required maxLength={200} autoComplete="organization"/></label>
+          <label>Company code (max 4 characters)<input name="code" required maxLength={4} autoComplete="off"/></label>
+          <label>Address line 1<input name="address1" required maxLength={200} autoComplete="street-address"/></label>
+          <label>City<input name="city" maxLength={100} autoComplete="address-level2"/></label>
+          <label>Your name<input name="adminName" required maxLength={150} autoComplete="name"/></label>
+          <label>Admin email<input name="adminEmail" type="email" required maxLength={190} autoComplete="email"/></label>
+          <label>Password<input name="adminPassword" type="password" required autoComplete="new-password"/></label>
+          <label>Confirm password<input name="confirmPassword" type="password" required autoComplete="new-password"/></label>
+          <button className="sign-in-button" disabled={regBusy}>{regBusy?'Creating…':'Create company →'}</button>
+          <p className="sign-in-switch">Already registered? <button type="button" onClick={()=>{setMode('login');setRegError('');}}>Sign in</button></p>
+        </form>}
+        {mode==='login'&&<div className="sign-in-demo">
           <strong>Default Demo Login — click to fill</strong>
           {[['Admin','admin@example.test'],['Maker','maker@example.test'],['Checker','checker@example.test'],['Viewer','viewer@example.test'],['Platform','platform@example.test']].map(([role,email])=>
             <button key={email} type="button" className={username===email?'active':''} disabled={busy} onClick={()=>{setUsername(email);setPassword('EstateDemo2026');}}>
               <span>{role}</span><code>{email}</code>
             </button>)}
           <p>Password for all accounts: <code>EstateDemo2026</code></p>
-        </div>
+        </div>}
         <p className="sign-in-tools-title">Quick tools</p>
         <nav className="sign-in-tools" aria-label="Tools">
           {['Area Conversion','E.M.I Calculator','Check your IP Address'].map(item=>
