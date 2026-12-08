@@ -33,7 +33,7 @@ export default function Home() {
     }
     const result=await response.json();
     if (!response.ok) throw Error(result.error);
-    const home=result.platform?'platform':'dashboard';
+    const home=result.companyId?'dashboard':result.platform?'platform':'dashboard';
     setMe(result);
     setWorkspace({home,page:home,tabs:[home]});
   },[]);

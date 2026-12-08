@@ -411,7 +411,7 @@ export function LegacyPageView({path,me,api,run,busy,refresh,go}) {
       <form className="legacy-form" onSubmit={submit}>
         {!!spec.fields.length&&<div className="legacy-fields">{spec.fields.map(renderField)}</div>}
         {isReport&&!reportType&&<p className="legacy-empty-form">This report still needs a data integration.</p>}
-        {missingReportAccess&&<p className="legacy-empty-form">{me.platform&&!me.companyId?'Select a company from the company selector at the top-right to run this report for that company.':'Enable access to the related modules to run this report.'}</p>}
+        {missingReportAccess&&<p className="legacy-empty-form">Enable access to the related modules to run this report.</p>}
         {!isReport&&!canSave&&<p className="legacy-empty-form">This screen requires a dedicated workflow.</p>}
         {null}
         <div className="company-actions">
