@@ -709,6 +709,15 @@
 .reference-workspace .platform-companies .table-scroll { width: 100%; }
 .reference-workspace .platform-companies table { width: 100%; }
 
+/* Platform — action column anchored to the right with breathing gap */
+.reference-workspace .platform-companies table { table-layout: fixed; }
+.reference-workspace .platform-companies th:nth-child(1) { width: 27%; }
+.reference-workspace .platform-companies th:nth-child(2) { width: 11%; }
+.reference-workspace .platform-companies th:nth-child(3) { width: 13%; }
+.reference-workspace .platform-companies th:nth-child(4) { width: 12%; }
+.reference-workspace .platform-companies th:nth-child(5) { width: 37%; text-align: right; padding-right: 16px; }
+.reference-workspace .platform-companies td:last-child { text-align: right; padding-right: 16px; white-space: nowrap; }
+
 /* Platform — companies & entitlements polish */
 .reference-workspace .platform-stats { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 14px; margin-bottom: 16px; }
 .reference-workspace .platform-stat { background: #fff; border: 1px solid var(--erp-border); border-top: 3px solid #14b8a6; border-radius: 12px; padding: 14px 16px; box-shadow: 0 4px 14px #152d4508; }
