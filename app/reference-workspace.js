@@ -388,7 +388,7 @@ export function ReferenceWorkspace({me,page,tabs,home,go,onCloseTab,busy,onCompa
     for (const pageKey of [...available]) if (!platformPages.has(pageKey)&&!pageKey.startsWith('report-')) available.delete(pageKey);
   }
   const items=visibleItems(navigation,available);
-  const navItems=me.platform?items.filter(item=>['Set Master','Reports'].includes(item.label)):items;
+  const navItems=me.platform?items.filter(item=>['Set Master','Reports'].includes(item.label)).map(item=>item.label==='Set Master'?{...item,children:item.children.filter(child=>child.label!=='Role and Menu')}:item):items;
   const navigate=destination=>{
     closeMenus(navigationElement.current);
     if (newWorkspace.current) newWorkspace.current.open=false;
