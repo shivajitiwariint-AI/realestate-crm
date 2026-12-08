@@ -554,3 +554,12 @@
   .reference-login .sign-in-tools button:nth-of-type(3) { grid-column: auto; }
 }
 
+/* Login hero circles — animation */
+@keyframes login-glow-float { from { opacity: .75; transform: translate(0,0) scale(1); } to { opacity: 1; transform: translate(-46px,34px) scale(1.14); } }
+@keyframes login-ring-spin { from { transform: rotate(0deg) scale(1); } 50% { transform: rotate(180deg) scale(1.07); } to { transform: rotate(360deg) scale(1); } }
+.reference-login .sign-in-hero::before { animation: login-glow-float 9s ease-in-out infinite alternate; }
+.reference-login .sign-in-hero::after { border: 2px dashed #56d9ce38; border-top-color: #56d9ce99; animation: login-ring-spin 42s linear infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .reference-login .sign-in-hero::before, .reference-login .sign-in-hero::after, .reference-login .sign-in-hero-copy > *, .reference-login .sign-in-box { animation: none; }
+}
+
