@@ -631,3 +631,19 @@
 .reference-login .sign-in-form .sign-in-button { height: 48px; }
 .reference-login .sign-in-demo button { min-height: 46px; }
 
+/* Platform — companies & entitlements design */
+.reference-workspace .platform-companies, .reference-workspace .platform-entitlements { align-self: start; }
+.reference-workspace .platform-companies table td { padding: 10px 12px; }
+.reference-workspace .status-pill { display: inline-flex; align-items: center; padding: 3px 11px; border-radius: 999px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+.reference-workspace .status-active { background: #e7f6f0; color: #147a52; }
+.reference-workspace .status-disabled { background: #fdecec; color: #b42318; }
+.reference-workspace .platform-entitlements .entitlements { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; max-height: 440px; overflow-y: auto; padding-right: 4px; }
+.reference-workspace .platform-entitlements .entitlements .check { display: flex; flex-direction: row; align-items: center; gap: 8px; margin: 0; padding: 8px 10px; border: 1px solid var(--erp-border); border-radius: 8px; background: #f8fbfd; font-size: 13px; font-weight: 500; color: var(--erp-text); cursor: pointer; }
+.reference-workspace .platform-entitlements .entitlements .check:hover { border-color: #f97316; background: #fff7f0; }
+.reference-workspace .platform-entitlements .entitlements .check input { width: auto; flex: 0 0 auto; }
+.reference-workspace .platform-dashboard { margin-top: 16px; }
+.reference-workspace .platform-dashboard h2 { margin: 0 0 4px; }
+@media (max-width: 900px) {
+  .reference-workspace .platform-entitlements .entitlements { grid-template-columns: minmax(0,1fr); }
+}
+
