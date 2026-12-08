@@ -267,7 +267,7 @@ const existingPageByHref={
   '4QTRealitypanel/DeleteApplicant.aspx':'applicant_deletions',
   'Delete_Receipt.aspx':'receipt_reversals',
   'Receipt_Locking.aspx':'receipt_locks',
-  'ViewLogin_Role.aspx':'users',
+  'ViewLogin_Role.aspx':'users','LoginHistoryDetail.aspx':'login-history',
   'ExtraAddOnCharge_Waiveoff.aspx':'addon_waivers',
   'CustomerWiseTimelyDiscount.aspx':'timely_discounts',
   'CancelExtraAddOnCharge.aspx':'addon_cancellations',
@@ -320,7 +320,7 @@ function buildNavigation(){
 }
 const navigation=buildNavigation();
 const legacyLabels=new Map(legacyData.menu.map(item=>[item.href,item.label]));
-const tabTitles={dashboard:'Dashboard',platform:'Company setup',entitlements:'Companies','bookings-new':'New booking','receipts-new':'Payment receipt',users:'User access',audit:'Audit history',password:'Change password'};
+const tabTitles={dashboard:'Dashboard',platform:'Company setup',entitlements:'Companies','login-history':'Login History','bookings-new':'New booking','receipts-new':'Payment receipt',users:'User access',audit:'Audit history',password:'Change password'};
 const workspaceShortcuts=['bookings-new','receipts-new','customers','projects','units','report-collection-summary','platform','entitlements','users'];
 
 function describePage(page) {
@@ -368,7 +368,7 @@ export function ReferenceWorkspace({me,page,tabs,home,go,onCloseTab,busy,onCompa
     if (tab.right>bounds.right) bar.scrollLeft+=tab.right-bounds.right;
   },[page]);
   const available=new Set(me.modules);
-  available.add('password');
+  available.add('password');available.add('login-history');
   if (me.companyId) available.add('dashboard');
   if (can(me.role,'write')) {
     for (const module of ['bookings','receipts']) {

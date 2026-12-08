@@ -379,7 +379,7 @@ export function LegacyPageView({path,me,api,run,busy,refresh,go}) {
       control=<input id={id} type={type} name={field.name} maxLength={type==='date'?undefined:limit}
         autoComplete="off" required={required} value={value} onChange={change}/>;
     }
-    return <label key={field.name} htmlFor={id} className={field.type==='textarea'||/subject/i.test(field.name+' '+label)||(spec.module==='Unit Type Creation'&&['ddlprojectname','ddlAddProjectName'].includes(field.name))?'form-field-wide':undefined}>{label}{control}</label>;
+    return <label key={field.name} htmlFor={id} className={field.type==='textarea'||/subject/i.test(field.name+' '+label)||(spec.module==='Unit Type Creation'&&['ddlprojectname','txtGroupName'].includes(field.name))?'form-field-wide':undefined}>{label}{control}</label>;
   };
 
   const submit=event=>{

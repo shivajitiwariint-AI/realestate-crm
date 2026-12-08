@@ -103,6 +103,7 @@ function WorkspacePage({page,me,api,refresh,run,busy,error,go}) {
     {page==='users'&&can(me.role,'manage',{module:'users',permissions:me.permissions})&&<Users api={api} refresh={refresh} run={run} busy={busy}/>}
     {page==='password'&&<ChangePassword api={api} run={run} busy={busy}/>}
     {page==='audit'&&can(me.role,'read',{module:'audit',permissions:me.permissions})&&<Audit api={api} refresh={refresh}/>}
+    {page==='login-history'&&<LoginHistory api={api} refresh={refresh} me={me}/>}
     {allowedReport&&<Reports report={report} api={api} refresh={refresh} me={me}/>}
     {me.modules.includes(recordPage)&&<Records module={recordPage} me={me} api={api} run={run} refresh={refresh}
       busy={busy} error={error} startNew={startNew}/>}
@@ -304,4 +305,34 @@ function Users({api,refresh,run,busy}){
   </>;
 }
 
+function LoginHistory({api,refresh,me}){
+  const [pageNum,setPageNum]=useState(0);
+  const [queryText,setQueryText]=useState('');
+  const [resultFilter,setResultFilter]=useState('all');
+  const [companyFilter,setCompanyFilter]=useState('');
+  const companiesState=useLoad(api,me.platform?'platform':null,refresh);
+  const params=new URLSearchParams({offset:String(pageNum*100)});
+  if(queryText.trim())params.set('q',queryText.trim());
+  if(resultFilter!=='all')params.set('success',resultFilter);
+  if(me.platform&&companyFilter)params.set('companyId',companyFilter);
+  const state=useLoad(api,'login-history?'+params.toString(),refresh);
+  return <>
+    <Heading tag="SET MASTER › SECURITY" title="Login History" desc="Successful and failed sign-in attempts with time, IP address and device. Failed attempts are included so suspicious activity is easy to spot.">
+      <span className="muted">{me.platform?'Showing all companies':'Showing your company'}</span>
+    </Heading>
+    <section className="panel">
+      <div className="platform-controls">
+        <input type="search" aria-label="Search login history" placeholder="Search by name or email…" value={queryText} onChange={e=>{setQueryText(e.target.value);setPageNum(0);}}/>
+        <select aria-label="Filter by result" value={resultFilter} onChange={e=>{setResultFilter(e.target.value);setPageNum(0);}}><option value="all">All results</option><option value="1">Successful</option><option value="0">Failed</option></select>
+        {me.platform&&<select aria-label="Filter by company" value={companyFilter} onChange={e=>{setCompanyFilter(e.target.value);setPageNum(0);}}><option value="">All companies</option>{(companiesState.data?.companies||[]).map(c=><option key={c.id} value={c.id}>{c.name}</option>)}</select>}
+      </div>
+      <Load state={state}>{d=><div className="table-scroll"><table>
+        <thead><tr><th>Date &amp; time</th><th>User</th><th>Company</th><th>Result</th><th>IP address</th><th>Device / browser</th><th>Logout</th></tr></thead>
+        <tbody>{d.rows.map(r=><tr key={r.id}><td>{r.created_at}</td><td>{r.name||'—'}<small>{r.email}</small></td><td>{r.company_name||'—'}</td><td>{r.success?<span className="status-pill status-active">Success</span>:<span className="status-pill status-disabled" title={r.reason||''}>Failed</span>}</td><td>{r.ip_address||'—'}</td><td title={r.user_agent||''}>{r.user_agent?r.user_agent.slice(0,60):'—'}</td><td>{r.logout_at||(r.success?'Still signed in':'—')}</td></tr>)}
+        {!d.rows.length&&<tr><td colSpan="7" className="muted">No login attempts found.</td></tr>}</tbody>
+      </table></div>}</Load>
+      <div className="platform-pagination"><button type="button" disabled={pageNum<=0} onClick={()=>setPageNum(pageNum-1)}>Previous</button><span>Page {pageNum+1}</span><button type="button" disabled={!state.data?.more} onClick={()=>setPageNum(pageNum+1)}>Next</button></div>
+    </section>
+  </>;
+}
 function Audit({api,refresh}){const state=useLoad(api,'audit',refresh);return <><Heading tag="SECURITY" title="Audit history" desc="Latest 200 company events."/><section className="panel"><Load state={state}>{d=><div className="table-scroll"><table><thead><tr><th>Time (UTC)</th><th>Actor</th><th>Action</th><th>Module</th><th>Record</th><th>Reason</th></tr></thead><tbody>{d.map(r=><tr key={r.id}><td>{r.created_at}</td><td>{r.actor}</td><td>{r.action}</td><td>{r.module}</td><td>{r.record_id||'\u2014'}</td><td>{(typeof r.detail==='string'?JSON.parse(r.detail):r.detail)?.reason??'\u2014'}</td></tr>)}</tbody></table></div>}</Load></section></>}
