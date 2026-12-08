@@ -369,8 +369,9 @@ export function LegacyPageView({path,me,api,run,busy,refresh,go}) {
       control=<textarea rows={3} id={id} name={field.name} maxLength={limit} required={required} value={value} onChange={change}/>;
     }else if(field.type==='select'){
       const options=buildOptions(field,lists);
+      const hasAllOption=options.some(option=>/^all$/i.test(String(option.t||'').trim()));
       control=<select id={id} name={field.name} required={required} value={value} onChange={change}>
-        <option value="">{pending?'Loading options…':options.length?'Select':'No options available'}</option>
+        {!hasAllOption&&<option value="">{pending?'Loading options…':options.length?'Select':'No options available'}</option>}
         {options.map((option,index)=><option key={option.v+'-'+index} value={option.v}>{option.t}</option>)}
         {value&&!options.some(option=>String(option.v)===String(value))&&<option value={value}>{value}</option>}
       </select>;
