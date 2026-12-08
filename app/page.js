@@ -97,7 +97,7 @@ function WorkspacePage({page,me,api,refresh,run,busy,error,go}) {
   return <>
     {page==='dashboard'&&<ReferenceDashboard api={api} refresh={refresh} me={me} go={go}/>}
     {page==='platform'&&(me.platform||me.role==='admin')&&<CompanyMaster me={me} api={api} refresh={refresh} run={run} busy={busy} go={go}/>}
-    {page==='platform'&&me.platform&&<p className="muted"><button type="button" className="dashboard-detail" onClick={()=>go('entitlements')}>Go to Companies &amp; entitlements →</button></p>}
+    {null}
     {page.startsWith('legacy:')&&<LegacyPageView path={page.slice(7)} me={me} api={api} refresh={refresh} run={run} busy={busy} go={go}/>}
     {page==='entitlements'&&me.platform&&<Platform api={api} refresh={refresh} run={run} busy={busy}/>}
     {page==='users'&&can(me.role,'manage',{module:'users',permissions:me.permissions})&&<Users api={api} refresh={refresh} run={run} busy={busy}/>}
@@ -167,7 +167,7 @@ function CompanyMaster({me,api,refresh,run,busy,go}){
   };
   return <>
     <Heading tag="SET MASTER" title={me.platform?'Company Creation':'Company Profile'} desc={me.platform?'Create and maintain company master details.':'Set up and maintain your company profile.'}>
-      <span className="mandatory-note">*Denotes mandatory field</span>
+      {me.platform&&<button type="button" className="outline" onClick={()=>go('entitlements')}>Companies &amp; entitlements →</button>}<span className="mandatory-note">*Denotes mandatory field</span>
     </Heading>
     <section className="panel company-master">
       <form onSubmit={submit}>
