@@ -721,3 +721,18 @@
 .reference-workspace .heading .actions .outline:hover:not(:disabled) { background: #ffffff26; }
 .reference-workspace .heading .mandatory-note { color: #fda4af; font-size: 12px; font-weight: 600; }
 
+/* Platform — companies dashboard & listing controls */
+.reference-workspace .platform-success { display: flex; align-items: center; gap: 10px; background: #e7f6f0; border: 1px solid #9ed9c3; color: #147a52; border-radius: 10px; padding: 11px 14px; margin-bottom: 14px; font-size: 13.5px; font-weight: 600; }
+.reference-workspace .platform-success button { margin-left: auto; background: transparent; border: 0; color: inherit; font-size: 17px; line-height: 1; cursor: pointer; padding: 2px 6px; }
+.reference-workspace .platform-stats { grid-template-columns: repeat(4,minmax(0,1fr)); }
+.reference-workspace .platform-controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 12px; }
+.reference-workspace .platform-controls input[type="search"] { flex: 1 1 220px; }
+.reference-workspace .platform-controls select { flex: 0 1 190px; width: auto; }
+.reference-workspace .sort-btn { background: none; border: 0; padding: 0; font: inherit; font-weight: 700; color: inherit; letter-spacing: inherit; cursor: pointer; }
+.reference-workspace .sort-btn:hover { background: none; transform: none; }
+.reference-workspace .platform-pagination { display: flex; align-items: center; gap: 10px; justify-content: flex-end; margin-top: 12px; font-size: 13px; color: #536981; }
+.reference-workspace .platform-pagination button { padding: 6px 12px; }
+@media (max-width: 900px) {
+  .reference-workspace .platform-stats { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+

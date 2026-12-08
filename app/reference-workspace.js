@@ -315,12 +315,12 @@ function buildNavigation(){
   addLinks(['Email / SMS'],[['demand_notices','Demand and Reminder Log']]);
   addLinks(['Email / SMS'],[['demand_notices','Demand & Reminder Log']]);
   addLinks(['Set Master','Set Up'],[['tasks','Tasks & Reminders']]);
-  addLinks(['Set Master','Masters'],[['entitlements','Manage Companies']]);
+  addLinks(['Set Master'],[['entitlements','Companies']]);
   return roots;
 }
 const navigation=buildNavigation();
 const legacyLabels=new Map(legacyData.menu.map(item=>[item.href,item.label]));
-const tabTitles={dashboard:'Dashboard',platform:'Company setup',entitlements:'Manage Companies','bookings-new':'New booking','receipts-new':'Payment receipt',users:'User access',audit:'Audit history',password:'Change password'};
+const tabTitles={dashboard:'Dashboard',platform:'Company setup',entitlements:'Companies','bookings-new':'New booking','receipts-new':'Payment receipt',users:'User access',audit:'Audit history',password:'Change password'};
 const workspaceShortcuts=['bookings-new','receipts-new','customers','projects','units','report-collection-summary','platform','entitlements','users'];
 
 function describePage(page) {
