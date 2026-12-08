@@ -1,0 +1,111 @@
+name: CI/CD
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Verify (install, syntax, tests, audit, build)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Syntax check (server/service JS)
+        run: |
+          node --check lib/security.js
+          node --check lib/db.js
+          node --check lib/catalog.js
+          node --check lib/legacy-knowledge.js
+          node --check lib/records.js
+          node --check lib/operations.js
+          node --check lib/reports.js
+          node --check lib/dashboard.js
+          node --check lib/brand.js
+          node --check "app/api/[...path]/route.js"
+          echo "Syntax OK"
+
+      - name: No secrets committed guard
+        run: |
+          if git ls-files | grep -Eq '^\.env$|^\.env\.local$'; then
+            echo "::error::A .env file is tracked in git — remove it and rotate any secrets it contained."
+            exit 1
+          fi
+          echo "No tracked .env files"
+
+      - name: Unit tests
+        run: npm test
+
+      - name: Security audit (report only)
+        continue-on-error: true
+        run: npm audit --audit-level=high || true
+
+      - name: Production build (dummy DB env)
+        env:
+          DB_HOST: 127.0.0.1
+          DB_PORT: "3306"
+          DB_USER: dummy
+          DB_PASSWORD: dummy-password
+          DB_NAME: realestate_crm
+          DB_SSL: "false"
+          APP_ORIGIN: http://127.0.0.1:3001
+        run: npm run build
+
+  deploy:
+    name: Deploy to Vercel (production)
+    needs: verify
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: production
+    concurrency:
+      group: vercel-production
+      cancel-in-progress: false
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install Vercel CLI
+        run: npm install --global vercel@latest
+
+      - name: Deploy to Vercel (production)
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+        run: |
+          if [ -z "$VERCEL_TOKEN" ] || [ -z "$VERCEL_ORG_ID" ] || [ -z "$VERCEL_PROJECT_ID" ]; then
+            echo "::warning::Vercel secrets not configured (VERCEL_TOKEN / VERCEL_ORG_ID / VERCEL_PROJECT_ID) — skipping deploy."
+            echo "Add them in GitHub: Settings → Secrets and variables → Actions."
+            exit 0
+          fi
+          vercel pull --yes --environment=production
+          vercel build --prod
+          vercel deploy --prebuilt --prod
