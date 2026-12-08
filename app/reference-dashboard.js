@@ -2,7 +2,7 @@
 
 import {useState} from 'react';
 import {can,modules} from '../lib/catalog.js';
-import {Load,money,useLoad} from './workspace-ui.js';
+import {FinanceDonut,Load,ModuleBars,money,useLoad} from './workspace-ui.js';
 
 const noticeStages=['Demand','Reminder1','Reminder2','Termination','R3','R4'];
 const countFormat=new Intl.NumberFormat('en-IN');
@@ -153,7 +153,9 @@ function ProjectPerformance({data}) {
   const collections=byProject(data.payments);
   const dues=byProject(data.dues);
   const inventory=byProject(data.inventory);
+  const maxMinor=data.projects.reduce((max,project)=>{const id=String(project.id);return Math.max(max,Number(sales.get(id)?.total_amount||0),Number(collections.get(id)?.total_amount||0),Number(dues.get(id)?.total_outstanding||0));},0);
   return <DashboardPanel title="Project-wise Financial Performance">
+    <div className="project-bars"><div className="project-bars-legend"><span><span className="legend-dot" style={{background:'#087f83'}}/>Sales</span><span><span className="legend-dot" style={{background:'#2563eb'}}/>Collected</span><span><span className="legend-dot pb-due-dot"/>Due</span></div>{data.projects.map(project=>{const id=String(project.id);const vals=[['Sales',sales.get(id)?.total_amount,'pb-sales'],['Collected',data.demandVisible?collections.get(id)?.total_amount:0,'pb-collected'],['Due',data.demandVisible?dues.get(id)?.total_outstanding:0,'pb-due']];return <div className="project-bar-row" key={id}><strong>{project.title}</strong><div className="project-bar-lines">{vals.map(([label,value,cls])=><div className="project-bar-line" key={label}><span>{label}</span><span className="project-bar-track"><span className={`project-bar-fill ${cls}`} style={{width:`${maxMinor?Math.max(Number(value||0)?2:0,Math.round(Number(value||0)*100/maxMinor)):0}%`}}/></span><span>{money(value)}</span></div>)}</div></div>;})}</div>
     <DashboardTable columns={['Project','Units','Booked','Sales','Collected','Due','Status']}>
       {data.projects.map(project=>{
         const id=String(project.id);
@@ -214,6 +216,9 @@ export function ReferenceDashboard({api,refresh,me,go}) {
       me.platform&&['platform','Company setup','⌂'],
       me.role==='admin'&&['users','User access','♙']
     ].filter(Boolean).slice(0,8);
+    const moduleRows=Object.entries(data.counts.reduce((acc,row)=>{acc[row.module]=(acc[row.module]||0)+Number(row.count||0);return acc;},{})).sort((a,b)=>b[1]-a[1]).slice(0,8).map(([m,count])=>({label:modules[m]?.label||m,count}));
+    const collectedMinor=sumMinor(data.payments,'total_amount');
+    const outstandingMinor=sumMinor(data.dues,'total_outstanding');
     return <div className="enterprise-dashboard">
       <div className="dashboard-heading">
         <div><p className="dashboard-context">Business Dashboard{me.companyName?` · ${me.companyName}`:''}</p><h1>Enterprise Business Overview</h1><p className="dashboard-welcome">Welcome{me.name?`, ${me.name.split(' ')[0]}`:''} — here’s what’s happening in your business today.</p></div>
@@ -227,6 +232,10 @@ export function ReferenceDashboard({api,refresh,me,go}) {
         </div>
       </div>
       <DashboardMetrics data={data}/>
+      {(data.bookingVisible||data.demandVisible)&&<div className="dashboard-charts">
+        {data.demandVisible&&<DashboardPanel title="Collection performance"><FinanceDonut collected={Number(collectedMinor)/100} outstanding={Number(outstandingMinor)/100} collectedLabel={headlineMoney(collectedMinor)} outstandingLabel={headlineMoney(outstandingMinor)}/></DashboardPanel>}
+        <DashboardPanel title="Records by module"><ModuleBars rows={moduleRows}/></DashboardPanel>
+      </div>}
       {!!quickActions.length&&<div className="dashboard-shortcuts" aria-label="Quick actions">{quickActions.map(([page,label,icon])=><button key={page} type="button" className="dashboard-shortcut" onClick={()=>go(page)}><span aria-hidden="true">{icon}</span>{label}</button>)}</div>}
       <div className={'dashboard-middle'+(data.demandVisible?' has-chart':'')}>
         {data.demandVisible&&<CollectionChart key={selected} rows={data.monthly}/>}

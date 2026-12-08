@@ -58,6 +58,29 @@ export function Heading({tag,title,desc,children}) {
   </div>;
 }
 
+export function FinanceDonut({collected=0,outstanding=0,collectedLabel,outstandingLabel}) {
+  const total=collected+outstanding;
+  const pct=total?Math.round(collected*1000/total)/10:0;
+  const C=213.6, fill=pct*C/100;
+  return <div className="finance-donut">
+    <svg viewBox="0 0 84 84" role="img" aria-label={`Collected ${pct}% of demand value`}>
+      <circle cx="42" cy="42" r="34" className="donut-track"/>
+      {total>0&&<><circle cx="42" cy="42" r="34" className="donut-outstanding" strokeDasharray={`${C-fill} ${C}`} strokeDashoffset={-fill}/><circle cx="42" cy="42" r="34" className="donut-collected" strokeDasharray={`${fill} ${C}`}/></>}
+      <text x="42" y="40" textAnchor="middle" className="donut-pct">{pct}%</text>
+      <text x="42" y="52" textAnchor="middle" className="donut-caption">collected</text>
+    </svg>
+    <ul className="donut-legend">
+      <li><span className="legend-dot legend-collected"/>Collected <strong>{collectedLabel}</strong></li>
+      <li><span className="legend-dot legend-outstanding"/>Outstanding <strong>{outstandingLabel}</strong></li>
+    </ul>
+  </div>;
+}
+
+export function ModuleBars({rows}) {
+  const max=Math.max(1,...rows.map(row=>row.count));
+  return rows.length?<ol className="module-bars">{rows.map(row=><li key={row.label}><span className="module-bar-label">{row.label}</span><span className="module-bar-track"><span className="module-bar-fill" style={{width:`${Math.max(2,Math.round(row.count*100/max))}%`}}/></span><strong>{new Intl.NumberFormat('en-IN').format(row.count)}</strong></li>)}</ol>:<p className="muted">No records yet.</p>;
+}
+
 export function Pagination({offset,onChange,data}) {
   return <div className="pagination">
     <button disabled={!offset} onClick={()=>onChange(offset-100)}>Previous</button>
