@@ -137,6 +137,7 @@ function CompanyMaster({me,api,refresh,run,busy,go}){
   const [editingId,setEditingId]=useState(null);
   const [showList,setShowList]=useState(false);
   const companies=useLoad(api,'companies',refresh);
+  useEffect(()=>{if(me.platform||editingId||values.name)return;const own=(companies.data||[]).find(c=>c.id===me.companyId);if(own)editCompany(own);},[companies.data]);
   const set=(key,value)=>setValues(previous=>({...previous,[key]:value}));
   const field=(key,label,props={})=>{const {textarea,...inputProps}=props;return <label key={key}>{label}{textarea?<textarea name={key} rows="2" value={values[key]||''} onChange={event=>set(key,event.target.value)} {...inputProps}/>:<input name={key} type="text" value={values[key]||''} onChange={event=>set(key,event.target.value)} autoComplete="off" {...inputProps}/>}</label>;};
   const onLogo=event=>{
@@ -164,7 +165,7 @@ function CompanyMaster({me,api,refresh,run,busy,go}){
     });
   };
   return <>
-    <Heading tag="SET MASTER" title="Company Creation" desc="Create and maintain company master details.">
+    <Heading tag="SET MASTER" title={me.platform?'Company Creation':'Company Profile'} desc={me.platform?'Create and maintain company master details.':'Set up and maintain your company profile.'}>
       <span className="mandatory-note">*Denotes mandatory field</span>
     </Heading>
     <section className="panel company-master">
@@ -200,25 +201,24 @@ function CompanyMaster({me,api,refresh,run,busy,go}){
           {field('payable_at','Payable At:',{maxLength:100,placeholder:'Payable At'})}
           <label>Company Logo:(width=145px and height=72px)<input name="logo" type="file" accept="image/*" onChange={onLogo}/>{values.logo_url&&<img className="company-logo-preview" src={values.logo_url} alt="Company logo"/>}<span className="muted">Attach a logo (145 x 72px recommended)</span></label>
         </div>
-        {!editingId&&<>
+        {!editingId&&me.platform&&<>
           <div className="company-grid company-grid-3">
-            {field('adminName','Administrator name:',{maxLength:150,required:me.platform,placeholder:'Administrator name'})}
-            {field('adminEmail','Administrator email:',{type:'email',maxLength:190,required:me.platform,placeholder:'Administrator email'})}
-            {field('adminPassword',me.platform?'Initial password (new user only):':'Additional administrator password (new user only):',{type:'password',minLength:values.adminPassword?12:undefined,required:me.platform,placeholder:'Minimum 12 characters'})}
+            {field('adminName','Administrator name:',{maxLength:150,required:true,placeholder:'Administrator name'})}
+            {field('adminEmail','Administrator email:',{type:'email',maxLength:190,required:true,placeholder:'Administrator email'})}
+            {field('adminPassword','Initial password (new user only):',{type:'password',minLength:12,required:true,placeholder:'Minimum 12 characters'})}
           </div>
-          {!me.platform&&<p className="muted">You will be added as administrator of the new company, and its module access is copied from your current company. Leave the administrator fields blank unless you also want to add another administrator.</p>}
         </>}
         <div className="company-actions">
           <button className="primary" type="submit" disabled={busy}>{editingId?'Update':'Save'}</button>
           <button type="button" className="outline" disabled={busy} onClick={()=>setShowList(value=>!value)}>View</button>
           <button type="button" className="outline" disabled={busy} onClick={close}>Close</button>
-          {editingId&&<button type="button" className="outline" disabled={busy} onClick={reset}>New company</button>}
+          {editingId&&me.platform&&<button type="button" className="outline" disabled={busy} onClick={reset}>New company</button>}
         </div>
       </form>
     </section>
     {showList&&<section className="panel table-panel company-list">
       <h2>Companies</h2><p>Select Edit to load a company into the form above.</p>
-      <Load state={companies}>{rows=><div className="table-scroll"><table><thead><tr><th>Code</th><th>Company</th><th>City</th><th>State</th><th>PAN No.</th><th>E-Mail</th><th>Phone No.</th><th>Action</th></tr></thead><tbody>{rows.map(company=><tr key={company.id}><td>{company.code||'—'}</td><td><b>{company.name}</b>{company.group_name&&<small>{company.group_name}</small>}</td><td>{company.city||'—'}</td><td>{company.state||company.region_state||'—'}</td><td>{company.pan_no||'—'}</td><td>{company.email||'—'}</td><td>{company.phone||'—'}</td><td><div className="row-actions"><button type="button" disabled={busy} onClick={()=>editCompany(company)}>Edit</button></div></td></tr>)}</tbody></table></div>}</Load>
+      <Load state={companies}>{rows=><div className="table-scroll"><table><thead><tr><th>Code</th><th>Company</th><th>City</th><th>State</th><th>PAN No.</th><th>E-Mail</th><th>Phone No.</th><th>Action</th></tr></thead><tbody>{rows.map(company=><tr key={company.id}><td>{company.code||'—'}</td><td><b>{company.name}</b>{company.group_name&&<small>{company.group_name}</small>}</td><td>{company.city||'—'}</td><td>{company.state||company.region_state||'—'}</td><td>{company.pan_no||'—'}</td><td>{company.email||'—'}</td><td>{company.phone||'—'}</td><td><div className="row-actions">{(me.platform||company.id===me.companyId)&&<button type="button" disabled={busy} onClick={()=>editCompany(company)}>Edit</button>}</div></td></tr>)}</tbody></table></div>}</Load>
     </section>}
   </>;
 }

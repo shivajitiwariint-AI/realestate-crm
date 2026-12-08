@@ -605,3 +605,29 @@
 .reference-login .sign-in-register-form { gap: 10px; }
 .reference-login .sign-in-register-form input { height: 44px; }
 
+/* Login — compact height, managed empty space, Super Admin demo card */
+.reference-login { display: grid; place-items: center; padding: 28px 0; }
+.reference-login .sign-in-layout { height: min(880px, calc(100svh - 56px)); min-height: 0; }
+.reference-login .sign-in-hero { min-height: 0; height: 100%; padding: 34px clamp(32px,4.5vw,72px) 40px; }
+.reference-login .sign-in-hero-copy { gap: 18px; }
+.reference-login .sign-in-box { height: 100%; overflow-y: auto; padding: 30px clamp(26px,2.6vw,42px) 28px; }
+.reference-login .sign-in-box-brand { margin: 0 0 18px; }
+.reference-login .sign-in-subtitle { margin-bottom: 18px; }
+.reference-login .sign-in-demo { margin-top: 16px; }
+.reference-login .sign-in-demo button:nth-of-type(5) { grid-column: auto; flex-direction: column; align-items: flex-start; }
+.reference-login .sign-in-demo button:nth-of-type(6) span { color: #7dd3fc; }
+.reference-login .sign-in-tools-title { margin: 16px 0 10px; }
+.reference-login .sign-in-register-form { gap: 8px; }
+.reference-login .sign-in-register-form input { height: 40px; }
+@media (max-width: 900px) {
+  .reference-login { display: block; padding: 0; }
+  .reference-login .sign-in-layout { height: auto; }
+  .reference-login .sign-in-hero { height: auto; }
+  .reference-login .sign-in-box { height: auto; overflow-y: visible; }
+}
+.reference-login .sign-in-demo button { min-height: 50px; padding: 10px 14px; }
+.reference-login .sign-in-form { gap: 13px; }
+.reference-login .sign-in-form input { height: 48px; }
+.reference-login .sign-in-form .sign-in-button { height: 48px; }
+.reference-login .sign-in-demo button { min-height: 46px; }
+

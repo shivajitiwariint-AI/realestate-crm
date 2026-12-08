@@ -116,7 +116,7 @@ if(p[0]==='companies'){
     return respond(await query('SELECT c.* FROM companies c JOIN memberships m ON m.company_id=c.id WHERE m.user_id=? AND m.active=1 ORDER BY c.id',[s.user_id]));
   }
   if(method==='POST'&&p.length===1){
-    if(!s.platform_admin&&!(s.company_id&&can(s.role,'manage',{module:'companies',permissions:s.permissions})))fail('Permission denied',403);
+    if(!s.platform_admin)fail('Permission denied',403);
     if(s.platform_admin&&!String(b.adminEmail||'').trim())fail('Administrator email is required');
     const profile=companyProfile(b);
     const id=await tx(async c=>insertCompany(c,s,{profile,slug:b.slug,adminName:b.adminName,adminEmail:b.adminEmail,adminPassword:b.adminPassword,sourceCompanyId:s.platform_admin?null:s.company_id,creatorUserId:s.platform_admin?null:s.user_id}));
@@ -124,7 +124,7 @@ if(p[0]==='companies'){
   }
   if(method==='PATCH'&&p.length===2){
     const id=safeId(p[1]);
-    if(!s.platform_admin){const membership=await q1('SELECT m.role,m.role_id FROM memberships m WHERE m.company_id=? AND m.user_id=? AND m.active=1',[id,s.user_id]);let allowed=membership?.role==='admin';if(!allowed&&membership?.role_id){const perm=await q1('SELECT role_id FROM role_permissions WHERE role_id=? AND module IN (?,?) AND action=?',[membership.role_id,'companies','*','manage']);allowed=!!perm;}if(!allowed)fail('Permission denied',403);}
+    if(!s.platform_admin){if(id!==s.company_id)fail('Permission denied',403);const membership=await q1('SELECT m.role,m.role_id FROM memberships m WHERE m.company_id=? AND m.user_id=? AND m.active=1',[id,s.user_id]);let allowed=membership?.role==='admin';if(!allowed&&membership?.role_id){const perm=await q1('SELECT role_id FROM role_permissions WHERE role_id=? AND module IN (?,?) AND action=?',[membership.role_id,'companies','*','manage']);allowed=!!perm;}if(!allowed)fail('Permission denied',403);}
     const profile=companyProfile(b);
     if(!await q1('SELECT id FROM companies WHERE id=?',[id]))fail('Company not found',404);
     const columns=Object.keys(profile);
