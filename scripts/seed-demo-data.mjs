@@ -90,8 +90,13 @@ await tx(async c => {
   const vendor1 = await add('vendors', 'BuildRight Supplies', { phone: '9814000001', email: 'orders@buildright-demo.test', city: 'Delhi' });
   const vendor2 = await add('vendors', 'SteelCore Traders', { phone: '9814000002', email: 'sales@steelcore-demo.test', city: 'Mumbai' });
   await add('orders', 'Purchase order – SteelCore Traders', { vendor: vendor2, date: '2026-11-15' }, 250000000, 'approved');
-  await add('stock', 'Stock receipt – Cement bags', { warehouse, date: '2026-11-18', notes: '500 bags received' });
-  await add('stock', 'Stock issue – Lakeview site', { warehouse, date: '2026-11-25', notes: 'Material issued to site' });
+  await add('stock', 'Stock receipt – Cement bags', { warehouse, sku: 'CEMENT-50', quantity: '500', direction: 'Receipt', date: '2026-11-18', notes: '500 bags received' }, 0, 'approved');
+  await add('stock', 'Stock issue – Lakeview site', { warehouse, sku: 'CEMENT-50', quantity: '120', direction: 'Issue', date: '2026-11-25', notes: 'Material issued to site' }, 0, 'approved');
+  await add('stock', 'Stock receipt – Steel TMT 12mm', { warehouse, sku: 'STEEL-TMT-12', quantity: '250', direction: 'Receipt', date: '2026-11-19', notes: '250 bars received' }, 0, 'approved');
+  await add('stock', 'Stock issue – SteelCore material', { warehouse, sku: 'STEEL-TMT-12', quantity: '60', direction: 'Issue', date: '2026-11-26', notes: 'Issued to Lakeview site' }, 0, 'approved');
+  await add('stock', 'Stock receipt – River sand', { warehouse, sku: 'SAND-CFT', quantity: '800', direction: 'Receipt', date: '2026-11-20', notes: '800 units received' }, 0, 'approved');
+  await add('stock', 'Stock receipt – Red bricks', { warehouse, sku: 'BRICK-RED', quantity: '2000', direction: 'Receipt', date: '2026-11-21', notes: '2000 bricks received' }, 0, 'approved');
+  await add('stock', 'Stock issue – Red bricks', { warehouse, sku: 'BRICK-RED', quantity: '450', direction: 'Issue', date: '2026-11-27', notes: 'Issued to Palm Grove site' }, 0, 'approved');
 
   await add('employees', 'Rahul Verma – Sales Executive', { email: 'rahul.verma@demo.test', phone: '9815000001', department: 'Sales' });
   await add('employees', 'Neha Kapoor – Accountant', { email: 'neha.kapoor@demo.test', phone: '9815000002', department: 'Finance' });

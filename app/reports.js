@@ -96,6 +96,7 @@ export function Reports({report,api,refresh,me}) {
   const state=useLoad(api,'reports/'+report+'?offset='+offset+(filters?'&'+filters:''),refresh);
   const value=(row,key,type)=>{
     if (key==='overdue_days'&&BigInt(row.outstanding)===0n) return 0;
+    if (key==='on_hand'){const quantity=Number(row[key]);return Number.isFinite(quantity)?String(quantity):row[key];}
     return type==='money'?money(row[key]):row[key];
   };
   return <>
