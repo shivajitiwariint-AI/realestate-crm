@@ -29,8 +29,7 @@ All use your own `SEED_PASSWORD` entered before seeding. The five demo accounts 
 
 | Email | Role |
 |---|---|
-| platform@example.test | Platform admin, register companies / toggle modules |
-| admin@example.test | Company admin, switch between two demo companies |
+| admin@example.test | Company admin for Demo Realty (the only demo company) |
 | maker@example.test | Create records and submit for approval |
 | checker@example.test | Approve or reject other users' transactions |
 | viewer@example.test | Read-only |
@@ -39,7 +38,7 @@ Use different browser profiles or private windows for maker/checker. Demo data c
 
 ## First end-to-end demonstration
 
-1. Sign in as company admin, inspect both companies and switch back to Demo Realty.
+1. Sign in as company admin and inspect the Demo Realty dashboard.
 2. As maker, open Bookings, create a booking against Demo Customer and an available unit, enter a date and price, save and submit.
 3. As checker, open Bookings and approve. Unit register marks the unit booked. A second booking cannot be approved against that same unit.
 4. As maker, create a Payment Demand against the approved booking; submit, then approve as checker. Total approved demands cannot exceed the booking value.

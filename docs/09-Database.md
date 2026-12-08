@@ -51,8 +51,8 @@ All foreign keys are InnoDB `RESTRICT` (no implicit deletes) — test/demo clean
 ## Seed data (local demo)
 
 `npm run db:seed` (needs `SEED_PASSWORD` ≥12 chars in `.env` for the run):
-companies *Demo Realty* + *Sample Builders*, 5 demo users (platform + admin/maker/checker/viewer),
-memberships, **all 41 module entitlements enabled for both companies**, and starter records
+company *Demo Realty* only, demo users (admin/maker/checker/viewer),
+memberships, **all module entitlements enabled for the company**, and starter records
 (branch, project, tower, unit, customer, …). Re-running is safe (`INSERT IGNORE` for accounts/entitlements;
 records are only seeded into empty companies) and does not overwrite existing passwords.
 

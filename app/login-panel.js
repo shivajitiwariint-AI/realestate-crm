@@ -112,7 +112,7 @@ export function LoginPanel({busy,error,onSignIn}) {
         </form>}
         {mode==='login'&&<div className="sign-in-demo">
           <strong>Default Demo Login — click to fill</strong>
-          {[['Admin','admin@example.test'],['Maker','maker@example.test'],['Checker','checker@example.test'],['Viewer','viewer@example.test'],['Platform','platform@example.test'],['Super Admin','shivajitiwari@gmail.com']].map(([role,email])=>
+          {[['Admin','admin@example.test'],['Maker','maker@example.test'],['Checker','checker@example.test'],['Viewer','viewer@example.test'],['Super Admin','shivajitiwari@gmail.com']].map(([role,email])=>
             <button key={email} type="button" className={username===email?'active':''} disabled={busy} onClick={()=>{setUsername(email);if(role==='Super Admin'){setPassword('');setTimeout(()=>document.getElementById('login-password')?.focus(),0);}else setPassword('EstateDemo2026');}}>
               <span>{role}</span><code>{email}</code>
             </button>)}
