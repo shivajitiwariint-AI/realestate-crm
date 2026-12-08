@@ -102,7 +102,7 @@ function WorkspacePage({page,me,api,refresh,run,busy,error,go}) {
     {page==='entitlements'&&me.platform&&<Platform api={api} refresh={refresh} run={run} busy={busy} go={go}/>}
     {page==='users'&&can(me.role,'manage',{module:'users',permissions:me.permissions})&&<Users api={api} refresh={refresh} run={run} busy={busy}/>}
     {page==='password'&&<ChangePassword api={api} run={run} busy={busy}/>}
-    {page==='audit'&&can(me.role,'read',{module:'audit',permissions:me.permissions})&&<Audit api={api} refresh={refresh}/>}
+    {page==='audit'&&(me.platform||can(me.role,'read',{module:'audit',permissions:me.permissions}))&&<Audit api={api} refresh={refresh}/>}
     {page==='login-history'&&<LoginHistory api={api} refresh={refresh} me={me}/>}
     {allowedReport&&<Reports report={report} api={api} refresh={refresh} me={me}/>}
     {me.modules.includes(recordPage)&&<Records module={recordPage} me={me} api={api} run={run} refresh={refresh}

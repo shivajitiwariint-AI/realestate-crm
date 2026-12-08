@@ -377,9 +377,9 @@ export function ReferenceWorkspace({me,page,tabs,home,go,onCloseTab,busy,onCompa
   }
   if (me.platform) { available.add('platform'); available.add('entitlements'); }
   if (can(me.role,'manage',{module:'users',permissions:me.permissions})) available.add('users');
-  if (can(me.role,'read',{module:'audit',permissions:me.permissions})) available.add('audit');
+  if (me.platform||can(me.role,'read',{module:'audit',permissions:me.permissions})) available.add('audit');
   if (can(me.role,'manage',{module:'companies',permissions:me.permissions})) available.add('platform');
-  if (me.platform||me.role==='admin') available.add('legacy-all');
+  if (me.role==='admin') available.add('legacy-all');
   for (const [key,spec] of Object.entries(reports)) {
     if (spec.requires.every(module=>available.has(module))) available.add('report-'+key);
   }
