@@ -132,7 +132,7 @@ for (const def of COMPANIES) {
         await add(c, co.id, maker, 'leads', name, { phone, email, source, stage, notes: 'Interested in site visit' });
       const bookingId = await add(c, co.id, maker, 'bookings', def.customers[0][0], { customer: customerIds[0], unit: unitIds[0], date: def.booking.date, registration: def.booking.registration, form: def.booking.form }, def.booking.amount, 'approved');
       const demandId = await add(c, co.id, maker, 'demands', 'Payment demand 1', { booking: bookingId, due: def.booking.date }, def.booking.demandAmount, 'approved');
-      await add(c, co.id, maker, 'receipts', `Receipt ${def.code}-001`, { demand: demandId, mode: 'NEFT', reference: `${def.code}REF1`, date: def.booking.date }, def.receiptAmount, 'approved');
+      await add(c, co.id, maker, 'receipts', `Receipt ${def.code}-001`, { demand: demandId, mode: 'NEFT', reference: `${def.code}REF1`, date: def.booking.date }, def.booking.receiptAmount, 'approved');
       await query('INSERT IGNORE INTO unit_claims VALUES (?,?,?)', [co.id, unitIds[0], bookingId], c);
     }
     return { companyId: co.id, created, users: Object.keys(userIds).length };
