@@ -83,8 +83,12 @@ await tx(async c => {
     await add('installments', `Installment 2 – ${b.customer}`, { booking: bookingId, due: '2027-04-15' }, Math.round(b.amount * 0.2), 'active');
     const demandId = await add('demands', `Payment demand – ${b.customer}`, { booking: bookingId, due: b.date }, b.demand, 'approved');
     await add('receipts', `Receipt ${b.registration.replace('REG/', '')}`, { demand: demandId, mode: 'NEFT', reference: b.ref, date: b.receiptDate }, b.receipt, 'approved');
-    await add('agreements', `Agreement – ${b.customer}`, { booking: bookingId, customer: customers[b.customer] }, b.amount, 'approved');
+    const agreementId = await add('agreements', `Agreement – ${b.customer}`, { booking: bookingId, customer: customers[b.customer] }, b.amount, 'approved');
+    b.bookingId = bookingId;
+    b.agreementId = agreementId;
   }
+  await add('handovers', 'Handover – Aarav Mehta', { booking: bookings[0].bookingId, agreement: bookings[0].agreementId, date: '2026-12-07', reference: 'SIGN/DEMO/001' }, bookings[0].amount, 'approved');
+  await add('handovers', 'Handover – Priya Sharma', { booking: bookings[1].bookingId, agreement: bookings[1].agreementId, date: '2026-12-08', reference: 'SIGN/DEMO/002' }, bookings[1].amount, 'approved');
 
   const warehouse = await add('warehouses', 'Main Warehouse', { city: 'Noida' });
   const vendor1 = await add('vendors', 'BuildRight Supplies', { phone: '9814000001', email: 'orders@buildright-demo.test', city: 'Delhi' });

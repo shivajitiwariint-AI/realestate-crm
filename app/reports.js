@@ -1,7 +1,7 @@
 'use client';
 
 import {useState} from 'react';
-import {decimal,downloadCsv,Heading,Load,money,Pagination,useLoad} from './workspace-ui.js';
+import {decimal,downloadCsv,downloadExcel,Heading,Load,money,Pagination,useLoad} from './workspace-ui.js';
 
 export const reports={
   collections:{
@@ -99,12 +99,11 @@ export function Reports({report,api,refresh,me}) {
     if (key==='on_hand'){const quantity=Number(row[key]);return Number.isFinite(quantity)?String(quantity):row[key];}
     return type==='money'?money(row[key]):row[key];
   };
+  const exportRows=()=>[spec.columns.map(column=>column[1]),...(state.data?.rows||[]).map(row=>spec.columns.map(([key,,type])=>
+    type==='money'?decimal(row[key]):value(row,key,type)))];
   return <>
     <Heading tag="Reports" title={spec.title}>
-      {state.data?.rows.length>0&&<button className="outline" onClick={()=>downloadCsv(report,[
-        spec.columns.map(column=>column[1]),...state.data.rows.map(row=>spec.columns.map(([key,,type])=>
-          type==='money'?decimal(row[key]):value(row,key,type)))
-      ])}>Export page CSV</button>}
+      {state.data?.rows.length>0&&<><button className="outline" onClick={()=>downloadExcel(report,exportRows())}>Export Excel</button><button className="outline" onClick={()=>downloadCsv(report,exportRows())}>Export CSV</button></>}
       {state.data?.rows.length>0&&<button className="outline" onClick={()=>window.print()}>Print page</button>}
     </Heading>
     {report==='collection-summary'&&<CollectionFilters api={api} me={me} onApply={value=>{setFilters(value);setOffset(0);}}/>}

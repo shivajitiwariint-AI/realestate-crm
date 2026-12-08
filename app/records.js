@@ -2,7 +2,7 @@
 
 import {useEffect,useRef,useState} from 'react';
 import {can,modules,stages} from '../lib/catalog.js';
-import {decimal,downloadCsv,Heading,Load,money,Pagination,useLoad} from './workspace-ui.js';
+import {decimal,downloadCsv,downloadExcel,Heading,Load,money,Pagination,useLoad} from './workspace-ui.js';
 import {RichEditor} from './legacy-page.js';
 
 const human=value=>value.replaceAll('_',' ');
@@ -124,9 +124,9 @@ export function Records({module,me,api,run,refresh,busy,error,startNew=false}) {
     if (name==='generate_demand') setNotice('Demand available · #'+result.id);
     setDecision(null);
   });
-  const exportPage=()=>downloadCsv(module,[['ID','Title','Status',...spec.fields.map(f=>f.label),...(spec.amount?['Amount (INR)']:[])],
+  const exportRows=()=>[['ID','Title','Status',...spec.fields.map(f=>f.label),...(spec.amount?['Amount (INR)']:[])],
     ...state.data.rows.map(row=>[row.id,row.title,displayStatus(row),...spec.fields.map(f=>row.data[f.key]),
-      ...(spec.amount?[decimal(row.amount_minor)]:[])])]);
+      ...(spec.amount?[decimal(row.amount_minor)]:[])])];
   const editor=edit&&<>
     {!inline&&error&&<div className="error" role="alert">{error}</div>}
     {missingReference&&!edit.readOnly&&<div className="error" role="alert">A required reference module is unavailable.</div>}
@@ -157,7 +157,7 @@ export function Records({module,me,api,run,refresh,busy,error,startNew=false}) {
 
   return <>
     <Heading tag={spec.group} title={{bookings:startNew?'Booking Form':'Booking Register',receipts:startNew?'Receipt Generation':'Receipt Book',units:'Unit Status'}[module]??spec.label}>
-      {state.data?.rows.length>0&&<button className="outline" onClick={exportPage}>Export page CSV</button>}
+      {state.data?.rows.length>0&&<><button className="outline" onClick={()=>downloadExcel(module,exportRows())}>Export Excel</button><button className="outline" onClick={()=>downloadCsv(module,exportRows())}>Export CSV</button></>}
       {writable&&!inline&&<button className="primary" onClick={()=>setEdit(blankRecord())}>New record</button>}
     </Heading>
     {notice&&<p className="record-notice" role="status">{notice}</p>}

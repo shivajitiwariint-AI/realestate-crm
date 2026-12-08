@@ -4,7 +4,7 @@ import {useEffect,useId,useRef,useState} from 'react';
 import legacyData from '../lib/legacy-pages.json';
 import {buildOptions,buildReportData,classifySelect,computeLegacy,findBookingLookup,isLegacyReport,legacyDraftField,
   legacyDraftValues,legacyFieldLimit,legacyFieldType,legacyReportType,normalizeLegacyDate,validateLegacy} from '../lib/legacy-knowledge.js';
-import {decimal,downloadCsv,Heading,Load,money,useLoad} from './workspace-ui.js';
+import {decimal,downloadCsv,downloadExcel,Heading,Load,money,useLoad} from './workspace-ui.js';
 import 'jodit/es2018/jodit.fat.min.css';
 
 const lookupField=field=>field.type==='text'&&/registration|regno|form\s*no|formno|unit\s*address|customer\s*name|applicant\s*name|first\s*name/i.test(`${field.name} ${field.label}`);
@@ -399,8 +399,10 @@ export function LegacyPageView({path,me,api,run,busy,refresh,go}) {
     });
   };
   const columns=spec.fields.filter(legacyDraftField).slice(0,6);
-  const exportReport=()=>downloadCsv(spec.module,[report.columns,...report.rows.map(row=>row.map((cell,index)=>
-    report.moneyCols.includes(index)?decimal(String(cell)):cell))]);
+  const exportRows=()=>[report.columns,...report.rows.map(row=>row.map((cell,index)=>
+    report.moneyCols.includes(index)?decimal(String(cell)):cell))];
+  const exportReport=()=>downloadCsv(spec.module,exportRows());
+  const exportExcel=()=>downloadExcel(spec.module,exportRows());
 
   return <>
     <Heading tag={(spec.top||'Legacy')+' › '+(spec.sub||'')} title={spec.module}/>
@@ -451,7 +453,7 @@ export function LegacyPageView({path,me,api,run,busy,refresh,go}) {
     {pending&&reportType&&<p className="notice" role="status">Loading report data…</p>}
     {report&&<section className="panel table-panel company-list">
       <div className="toolbar"><h2>{report.title??'Results'}</h2>
-        {!!report.rows.length&&<><button type="button" className="outline" onClick={exportReport}>Export CSV</button>
+        {!!report.rows.length&&<><button type="button" className="outline" onClick={exportExcel}>Export Excel</button><button type="button" className="outline" onClick={exportReport}>Export CSV</button>
           <button type="button" className="outline" onClick={()=>window.print()}>Print</button></>}
       </div>
       {incomplete&&<p className="notice">Results include up to 500 records per source module.</p>}
