@@ -315,12 +315,13 @@ function buildNavigation(){
   addLinks(['Email / SMS'],[['demand_notices','Demand and Reminder Log']]);
   addLinks(['Email / SMS'],[['demand_notices','Demand & Reminder Log']]);
   addLinks(['Set Master','Set Up'],[['tasks','Tasks & Reminders']]);
+  addLinks(['Set Master','Masters'],[['entitlements','Companies & entitlements']]);
   return roots;
 }
 const navigation=buildNavigation();
 const legacyLabels=new Map(legacyData.menu.map(item=>[item.href,item.label]));
-const tabTitles={dashboard:'Dashboard',platform:'Company setup','bookings-new':'New booking','receipts-new':'Payment receipt',users:'User access',audit:'Audit history',password:'Change password'};
-const workspaceShortcuts=['bookings-new','receipts-new','customers','projects','units','report-collection-summary','platform','users'];
+const tabTitles={dashboard:'Dashboard',platform:'Company setup',entitlements:'Companies & entitlements','bookings-new':'New booking','receipts-new':'Payment receipt',users:'User access',audit:'Audit history',password:'Change password'};
+const workspaceShortcuts=['bookings-new','receipts-new','customers','projects','units','report-collection-summary','platform','entitlements','users'];
 
 function describePage(page) {
   return tabTitles[page]??modules[page]?.label??reports[page.slice(7)]?.title??legacyLabels.get(page.slice(7))??'Workspace';
@@ -374,7 +375,7 @@ export function ReferenceWorkspace({me,page,tabs,home,go,onCloseTab,busy,onCompa
       if (available.has(module)) available.add(module+'-new');
     }
   }
-  if (me.platform) available.add('platform');
+  if (me.platform) { available.add('platform'); available.add('entitlements'); }
   if (can(me.role,'manage',{module:'users',permissions:me.permissions})) available.add('users');
   if (can(me.role,'read',{module:'audit',permissions:me.permissions})) available.add('audit');
   if (can(me.role,'manage',{module:'companies',permissions:me.permissions})) available.add('platform');
