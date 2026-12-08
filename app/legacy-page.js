@@ -395,7 +395,7 @@ export function LegacyPageView({path,me,api,run,busy,refresh,go}) {
     run(async()=>{
       await api('legacy-entries',{path,data});
       setShowEntries(true);
-      setNotice('Draft saved.');
+      setNotice('Saved successfully.');
     });
   };
   const columns=spec.fields.filter(legacyDraftField).slice(0,6);
@@ -413,12 +413,12 @@ export function LegacyPageView({path,me,api,run,busy,refresh,go}) {
         {isReport&&!reportType&&<p className="legacy-empty-form">This report still needs a data integration.</p>}
         {missingReportAccess&&<p className="legacy-empty-form">{me.platform&&!me.companyId?'Select a company from the company selector at the top-right to run this report for that company.':'Enable access to the related modules to run this report.'}</p>}
         {!isReport&&!canSave&&<p className="legacy-empty-form">This screen requires a dedicated workflow.</p>}
-        {canSave&&<p className="legacy-empty-form">Saved drafts are stored in EstateFlow 360. Posting requires the related module workflow.</p>}
+        {null}
         <div className="company-actions">
-          {canSave&&<button className="primary" type="submit" disabled={busy||pending}>Save draft</button>}
+          {canSave&&<button className="primary" type="submit" disabled={busy||pending}>Save</button>}
           {lookup&&<button type="button" className="outline" disabled={busy||pending||!!listError} onClick={doFetch}>Look up booking</button>}
           {isReport&&reportType&&!!spec.fields.length&&<button className="primary" type="submit" disabled={pending||!!listError||missingReportAccess}>Apply filters</button>}
-          {canSave&&<button type="button" className="outline" onClick={()=>setShowEntries(value=>!value)}>{showEntries?'Hide drafts':'View drafts'}</button>}
+          {canSave&&<button type="button" className="outline" onClick={()=>setShowEntries(value=>!value)}>{showEntries?'Hide saved':'View saved'}</button>}
           {!!spec.fields.length&&<button type="button" className="outline" disabled={busy} onClick={reset}>Clear</button>}
           <button type="button" className="outline" onClick={close}>Close</button>
         </div>
@@ -461,14 +461,14 @@ export function LegacyPageView({path,me,api,run,busy,refresh,go}) {
       </table></div>:<div className="empty">No results for the selected filters.</div>}
     </section>}
     {showEntries&&<section className="panel table-panel company-list">
-      <div className="toolbar"><h2>Saved drafts</h2></div>
+      <div className="toolbar"><h2>Saved entries</h2></div>
       <Load state={entries}>{rows=>rows.length?<div className="table-scroll"><table>
         <thead><tr>{columns.map(field=><th key={field.name} scope="col">{displayLabel(field,spec.fields)}</th>)}<th scope="col">Saved at</th></tr></thead>
         <tbody>{rows.map(entry=><tr key={entry.id}>
           {columns.map(field=><td key={field.name}>{entry.data?.[field.name]||'—'}</td>)}
           <td>{entry.created_at||'—'}</td>
         </tr>)}</tbody>
-      </table></div>:<div className="empty">No saved drafts.</div>}</Load>
+      </table></div>:<div className="empty">No saved entries yet.</div>}</Load>
     </section>}
   </>;
 }
