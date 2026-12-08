@@ -695,6 +695,9 @@
   .reference-workspace .finance-donut { flex-wrap: wrap; }
 }
 
+/* Legacy — unit map attachment preview */
+.reference-workspace .legacy-map-preview { display: block; max-width: 100%; height: auto; margin-top: 8px; border: 1px solid var(--erp-border); border-radius: 8px; }
+
 /* Platform — stacked companies / entitlements layout (top & bottom) */
 .reference-workspace .platform-stack { grid-template-columns: minmax(0,1fr); }
 .reference-workspace .platform-stack .platform-entitlements .entitlements { grid-template-columns: repeat(4,minmax(0,1fr)); max-height: 460px; }

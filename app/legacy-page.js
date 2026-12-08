@@ -307,6 +307,7 @@ export function LegacyPageView({path,me,api,run,busy,refresh,go}) {
   };
 
   const renderField=field=>{
+    if(spec.module==='Unit Type Creation'&&field.name==='ddlAddProjectName')return null;
     const limit=legacyFieldLimit(field);
     const value=values[field.name]??'';
     const label=displayLabel(field,spec.fields);
@@ -315,6 +316,34 @@ export function LegacyPageView({path,me,api,run,busy,refresh,go}) {
     const required=canSave&&(field.label??'').trim().startsWith('*');
     const rich=field.type==='textarea'&&/(description|content|message|letter|template|body)/i.test(field.name+' '+field.label)&&
       !/address/i.test(field.name+' '+field.label);
+    if(field.type==='file'){
+      const onMapFile=event=>{
+        const file=event.target.files?.[0];if(!file)return;
+        const reader=new FileReader();
+        reader.onload=()=>{
+          const result=String(reader.result||'');
+          const image=new Image();
+          image.onload=()=>{
+            const scale=Math.min(900/image.width,900/image.height,1);
+            const canvas=document.createElement('canvas');
+            canvas.width=Math.max(1,Math.round(image.width*scale));canvas.height=Math.max(1,Math.round(image.height*scale));
+            const context=canvas.getContext('2d');context.fillStyle='#ffffff';context.fillRect(0,0,canvas.width,canvas.height);context.drawImage(image,0,0,canvas.width,canvas.height);
+            const url=canvas.toDataURL('image/jpeg',0.72);
+            if(url.length>900000){setLocalError('Unit Map image is too large. Please use a smaller image.');return;}
+            set(field.name,url);
+          };
+          image.onerror=()=>set(field.name,result);
+          image.src=result;
+        };
+        reader.readAsDataURL(file);
+      };
+      return <div key={field.name} className="legacy-unavailable-field legacy-attachment-field">
+        <span className="legacy-field-label">{label.replace(/^\s*\*\s*/,'')}</span>
+        <input type="file" accept="image/*" onChange={onMapFile}/>
+        {typeof value==='string'&&value.startsWith('data:image/')&&<img className="legacy-map-preview" src={value} alt="Unit map preview"/>}
+        <small>Upload a floor/unit map image (JPG/PNG). It is saved with this unit type.</small>
+      </div>;
+    }
     if(!legacyDraftField(field)){
       return <div key={field.name} className="legacy-unavailable-field">
         <span className="legacy-field-label">{label.replace(/^\s*\*\s*/,'')}</span>
@@ -350,7 +379,7 @@ export function LegacyPageView({path,me,api,run,busy,refresh,go}) {
       control=<input id={id} type={type} name={field.name} maxLength={type==='date'?undefined:limit}
         autoComplete="off" required={required} value={value} onChange={change}/>;
     }
-    return <label key={field.name} htmlFor={id} className={field.type==='textarea'||/subject/i.test(field.name+' '+label)?'form-field-wide':undefined}>{label}{control}</label>;
+    return <label key={field.name} htmlFor={id} className={field.type==='textarea'||/subject/i.test(field.name+' '+label)||(spec.module==='Unit Type Creation'&&['ddlprojectname','ddlAddProjectName'].includes(field.name))?'form-field-wide':undefined}>{label}{control}</label>;
   };
 
   const submit=event=>{
@@ -394,6 +423,25 @@ export function LegacyPageView({path,me,api,run,busy,refresh,go}) {
         </div>
       </form>
     </section>
+    {spec.module==='Unit Type Creation'&&(()=>{
+      const n=v=>{const x=parseFloat(String(v??'').replace(/,/g,''));return Number.isFinite(x)?x:0;};
+      const sup=n(values.Txtareameasutment),built=n(values.txtRealBuildUpArea),carpet=n(values.txtBuiltUpArea),udsl=n(values.txtUDSLArea),plot=n(values.txtPlotArea),rate=n(values.Txtratepersqunit);
+      const basisMap={'Carpet Area':'C','Built Up Area':'B','Plot Area':'P','Super Area':'S'};
+      const basis=basisMap[values.rblEffectiveRate]||'S';
+      const eff={S:sup,C:carpet,B:built,P:plot}[basis]||0;
+      const fixed=values.rdbtype==='F'||values.rdbtype==='In Fix';
+      const total=fixed?rate:eff*rate;
+      const pct=(a,b)=>b?Math.round(a*1000/b)/10:0;
+      const unit=values.ddlUnitOfMeasurment==='3'?'sq.mt.':'sq.ft.';
+      return <section className="panel company-list unit-type-calcs"><h2>Unit calculations</h2><div className="table-scroll"><table><thead><tr><th>Calculation</th><th>Value</th></tr></thead><tbody>
+        <tr><td>Effective area ({({S:'Super Area',C:'Carpet Area',B:'Built Up Area',P:'Plot Area'})[basis]})</td><td>{eff} {unit}</td></tr>
+        <tr><td>Total price {fixed?'(fixed rate)':'(rate × effective area)'}</td><td>{inr(total)}</td></tr>
+        {sup>0&&carpet>0&&<tr><td>Carpet efficiency (Carpet / Super)</td><td>{pct(carpet,sup)}%</td></tr>}
+        {sup>0&&built>0&&<tr><td>Built-up efficiency (Built-up / Super)</td><td>{pct(built,sup)}%</td></tr>}
+        {plot>0&&udsl>0&&<tr><td>UDSL share (UDSL / Plot)</td><td>{pct(udsl,plot)}%</td></tr>}
+        {values.ddlUnitOfMeasurment==='3'&&eff>0&&<tr><td>Effective area (sq.ft.)</td><td>{Math.round(eff*10.7639*100)/100}</td></tr>}
+      </tbody></table></div></section>;
+    })()}
     {Object.keys(calculations).length>0&&<section className="panel company-list">
       <h2>Calculated values</h2>
       <div className="table-scroll"><table><thead><tr><th>Calculation</th><th>Amount</th></tr></thead>
