@@ -1,0 +1,104 @@
+'use client';
+
+import {useEffect,useRef,useState} from 'react';
+import {siteName} from '../lib/brand.js';
+
+const units={
+  'Square feet':0.09290304,
+  'Square metres':1,
+  'Square yards':0.83612736,
+  'Acres':4046.8564224,
+  'Hectares':10000
+};
+const format=new Intl.NumberFormat('en-IN',{maximumFractionDigits:4});
+
+function Calculator({tool,onClose}) {
+  const dialog=useRef(null);
+  const [result,setResult]=useState('');
+  useEffect(()=>{
+    const element=dialog.current;
+    element.showModal();
+    return()=>element.close();
+  },[]);
+  const calculate=event=>{
+    event.preventDefault();
+    const fields=new FormData(event.currentTarget);
+    if (tool==='Area Conversion') {
+      const value=Number(fields.get('area'))*units[fields.get('from')]/units[fields.get('to')];
+      setResult(format.format(value)+' '+fields.get('to').toLowerCase());
+    } else {
+      const principal=Number(fields.get('principal'));
+      const monthlyRate=Number(fields.get('rate'))/1200;
+      const months=Number(fields.get('months'));
+      const payment=monthlyRate?principal*monthlyRate/-Math.expm1(-months*Math.log1p(monthlyRate)):principal/months;
+      setResult(new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR'}).format(payment)+' per month');
+    }
+  };
+  return <dialog className="sign-in-tool" ref={dialog} aria-label={tool} onCancel={onClose}>
+    <div className="drawer-head"><h2>{tool}</h2><button onClick={onClose} aria-label="Close">×</button></div>
+    {tool==='Check your IP Address'?<p>Local workspace address <strong>{window.location.hostname}</strong></p>:
+      <form onSubmit={calculate} onChange={()=>setResult('')}>
+        {tool==='Area Conversion'?<>
+          <label>Area<input name="area" type="number" min="0" step="any" required/></label>
+          <label>From<select name="from">{Object.keys(units).map(unit=><option key={unit}>{unit}</option>)}</select></label>
+          <label>To<select name="to" defaultValue="Square metres">{Object.keys(units).map(unit=><option key={unit}>{unit}</option>)}</select></label>
+        </>:<>
+          <label>Loan amount (INR)<input name="principal" type="number" min="0.01" step="0.01" required/></label>
+          <label>Annual interest rate (%)<input name="rate" type="number" min="0" max="100" step="any" required/></label>
+          <label>Loan term (months)<input name="months" type="number" min="1" step="1" required/></label>
+        </>}
+        <button className="sign-in-button">{tool==='Area Conversion'?'Convert':'Calculate'}</button>
+        {result&&<output aria-live="polite">{result}</output>}
+      </form>}
+  </dialog>;
+}
+
+export function LoginPanel({busy,error,onSignIn}) {
+  const [tool,setTool]=useState(null);
+  const [username,setUsername]=useState('admin@example.test');
+  const [password,setPassword]=useState('EstateDemo2026');
+  return <main className="reference-login">
+    <section className="sign-in-layout" aria-labelledby="sign-in-title">
+      <div className="sign-in-hero">
+        <p className="sign-in-brand sign-in-hero-brand"><img className="reference-brand-mark" src="/medhavya-mark.svg" alt="" width="36" height="36"/>{siteName.slice(0,-3)}<span className="sign-in-brand-accent">{siteName.slice(-3)}</span></p>
+        <div className="sign-in-hero-copy">
+          <p className="sign-in-badge"><span className="sign-in-badge-dot" aria-hidden="true"/>{siteName} • Real Estate ERP</p>
+          <h2 className="sign-in-hero-title">Your Business<br/><span>At Your</span><br/>Finger Tips.</h2>
+          <p className="sign-in-hero-text">Manage projects, bookings, collections and possession from a single intelligent platform built for modern real estate operations.</p>
+          <ul className="sign-in-hero-pills"><li>Project Setup</li><li>Booking &amp; CRM</li><li>Demand Engine</li><li>Collection MIS</li><li>Possession Flow</li></ul>
+        </div>
+      </div>
+      <div className="sign-in-box">
+        <p className="sign-in-brand sign-in-box-brand"><img className="reference-brand-mark" src="/medhavya-mark.svg" alt="" width="36" height="36"/>{siteName.slice(0,-3)}<span className="sign-in-brand-accent">{siteName.slice(-3)}</span></p>
+        <h1 id="sign-in-title">Welcome back</h1>
+        <p className="sign-in-subtitle">Sign in to continue to <span>{siteName}</span></p>
+        {error&&<div className="error" role="alert">{error}</div>}
+        <form className="sign-in-form" onSubmit={event=>{
+          event.preventDefault();
+          onSignIn(Object.fromEntries(new FormData(event.currentTarget)));
+        }}>
+          <label>Username<input id="login-user" name="email" type="text" maxLength={190} required autoComplete="username" value={username} onChange={event=>setUsername(event.target.value)}/></label>
+          <label>Password<input id="login-password" name="password" type="password" required autoComplete="current-password" value={password} onChange={event=>setPassword(event.target.value)}/></label>
+          <button className="sign-in-button" disabled={busy}>{busy?'Signing in…':'Sign in →'}</button>
+        </form>
+        <div className="sign-in-demo">
+          <strong>Default Demo Login — click to fill</strong>
+          {[['Admin','admin@example.test'],['Maker','maker@example.test'],['Checker','checker@example.test'],['Viewer','viewer@example.test'],['Platform','platform@example.test']].map(([role,email])=>
+            <button key={email} type="button" className={username===email?'active':''} disabled={busy} onClick={()=>{setUsername(email);setPassword('EstateDemo2026');}}>
+              <span>{role}</span><code>{email}</code>
+            </button>)}
+          <p>Password for all accounts: <code>EstateDemo2026</code></p>
+        </div>
+        <p className="sign-in-tools-title">Quick tools</p>
+        <nav className="sign-in-tools" aria-label="Tools">
+          {['Area Conversion','E.M.I Calculator','Check your IP Address'].map(item=>
+            <button key={item} type="button" onClick={()=>setTool(item)}>{item}</button>)}
+        </nav>
+      </div>
+    </section>
+    {tool&&<Calculator key={tool} tool={tool} onClose={()=>setTool(null)}/>}
+    <footer className="reference-footer">
+      <span>A Medhavya product</span>
+    </footer>
+  </main>;
+}

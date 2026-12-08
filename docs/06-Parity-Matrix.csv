@@ -1,0 +1,96 @@
+﻿ID,Module,Proposed capability,Legacy evidence,Legacy status,Priority,Acceptance test,Owner,Notes
+01-01,Platform,Company onboarding,,UNVERIFIED,TBD,,,Confirm during authorized walkthrough
+01-02,Platform,Module entitlement,,UNVERIFIED,TBD,,,Confirm during authorized walkthrough
+01-03,Platform,Company switch,,UNVERIFIED,TBD,,,Confirm during authorized walkthrough
+01-04,Platform,Support access,,UNVERIFIED,TBD,,,Confirm during authorized walkthrough
+02-01,Identity,Login,Sign-in screen,OBSERVED,TBD,Local sign-in browser smoke test,,Reference UI observed. End-to-end legacy behavior remains to verify.
+02-02,Identity,Password reset,,UNVERIFIED,TBD,,,Confirm during authorized walkthrough
+02-03,Identity,Users,,UNVERIFIED,TBD,,,Confirm during authorized walkthrough
+02-04,Identity,Roles,,UNVERIFIED,TBD,,,Confirm during authorized walkthrough
+02-05,Identity,Branch and project permissions,,UNVERIFIED,TBD,,,Confirm during authorized walkthrough
+02-06,Identity,Audit,,UNVERIFIED,TBD,,,Confirm during authorized walkthrough
+03-01,Masters,Fiscal years,,UNVERIFIED,TBD,,,Confirm during authorized walkthrough
+03-02,Masters,Number series,,UNVERIFIED,TBD,,,Confirm during authorized walkthrough
+03-03,Masters,Taxes,,UNVERIFIED,TBD,,,Confirm during authorized walkthrough
+03-04,Masters,Source and stage masters,,UNVERIFIED,TBD,,,Confirm during authorized walkthrough
+04-01,CRM,Lead entry,,UNVERIFIED,TBD,,,Confirm during authorized walkthrough
+04-02,CRM,Lead import,,UNVERIFIED,TBD,,,Confirm during authorized walkthrough
+04-03,CRM,Assignment,,UNVERIFIED,TBD,,,Confirm during authorized walkthrough
+04-04,CRM,Follow-up,,UNVERIFIED,TBD,,,Confirm during authorized walkthrough
+04-05,CRM,Site visit,,UNVERIFIED,TBD,,,Confirm during authorized walkthrough
+04-06,CRM,Kanban,,UNVERIFIED,TBD,,,Confirm during authorized walkthrough
+04-07,CRM,Lead conversion,,UNVERIFIED,TBD,,,Confirm during authorized walkthrough
+05-01,Inventory,Project hierarchy,Set Projects menu and Project Details screen,OBSERVED,TBD,"Local project, tower and unit setup exercised",,Reference UI observed. End-to-end legacy behavior remains to verify.
+05-02,Inventory,Unit status grid,Unit Status screen,OBSERVED,TBD,"Local All, Available, Hold and Booked filters",,Reference UI observed. End-to-end legacy behavior remains to verify.
+05-03,Inventory,Price books,,UNVERIFIED,TBD,,,Confirm during authorized walkthrough
+05-04,Inventory,Unit holds,Booking Form and Unit Status screens,OBSERVED,TBD,Local hold approval and consumption exercised,,Reference UI observed. End-to-end legacy behavior remains to verify.
+06-01,Sales,Quote,,UNVERIFIED,TBD,,,Confirm during authorized walkthrough
+06-02,Sales,Discount approval,,UNVERIFIED,TBD,,,Confirm during authorized walkthrough
+06-03,Sales,Booking,Application > Booking > Booking Form,OBSERVED,TBD,Local booking approval and unit claim exercised,,Reference UI observed. End-to-end legacy behavior remains to verify.
+06-04,Sales,Cancellation,Application > Surrender/ Cancellation menu,OBSERVED,TBD,Local cancellation and unit release exercised,,Reference UI observed. End-to-end legacy behavior remains to verify.
+06-05,Sales,Transfer,Application > Booking > Shift Units menu,OBSERVED,TBD,Local unit transfer and claim update exercised,,Reference UI observed. End-to-end legacy behavior remains to verify.
+07-01,Post-sales,KYC,,UNVERIFIED,TBD,,,Confirm during authorized walkthrough
+07-02,Post-sales,Allotment,,UNVERIFIED,TBD,,,Confirm during authorized walkthrough
+07-03,Post-sales,Agreement,Application > Agreement of Unit menu,OBSERVED,TBD,Local agreement approval exercised,,Reference UI observed. End-to-end legacy behavior remains to verify.
+07-04,Post-sales,Payment plan,Set Projects > Payment Plan Setup menu,OBSERVED,TBD,Local installment approval and demand generation exercised,,Reference UI observed. End-to-end legacy behavior remains to verify.
+07-05,Post-sales,Possession,,UNVERIFIED,TBD,,,Confirm during authorized walkthrough
+07-06,Post-sales,Handover,Possession > Handover menu,OBSERVED,TBD,Local handover balance and agreement checks exercised,,Reference UI observed. End-to-end legacy behavior remains to verify.
+08-01,Collections,Demand,Application > Demand Raise menu,OBSERVED,TBD,Local demand approval and amount bounds exercised,,Reference UI observed. End-to-end legacy behavior remains to verify.
+08-02,Collections,Receipt,Application > Receipt Process > Receipt Generation,OBSERVED,TBD,Local receipt entry and approval exercised,,Reference UI observed. End-to-end legacy behavior remains to verify.
+08-03,Collections,Allocation,,UNVERIFIED,TBD,,,Confirm during authorized walkthrough
+08-04,Collections,Refund,,UNVERIFIED,TBD,,,Confirm during authorized walkthrough
+08-05,Collections,Credit note,,UNVERIFIED,TBD,,,Confirm during authorized walkthrough
+08-06,Collections,Aging,Reports > Dues menu and Forthcoming Due dashboard panel,OBSERVED,TBD,Local aging and project due totals exercised,,Reference UI observed. End-to-end legacy behavior remains to verify.
+08-07,Collections,Reconciliation,,UNVERIFIED,TBD,,,Confirm during authorized walkthrough
+09-01,Finance,Chart of accounts,,UNVERIFIED,TBD,,,Confirm during authorized walkthrough
+09-02,Finance,Journal,,UNVERIFIED,TBD,,,Confirm during authorized walkthrough
+09-03,Finance,Voucher,,UNVERIFIED,TBD,,,Confirm during authorized walkthrough
+09-04,Finance,Trial balance,,UNVERIFIED,TBD,,,Confirm during authorized walkthrough
+09-05,Finance,Profit and loss,,UNVERIFIED,TBD,,,Confirm during authorized walkthrough
+09-06,Finance,Balance sheet,,UNVERIFIED,TBD,,,Confirm during authorized walkthrough
+09-07,Finance,Period close,,UNVERIFIED,TBD,,,Confirm during authorized walkthrough
+10-01,Purchase,Requisition,,UNVERIFIED,TBD,,,Confirm during authorized walkthrough
+10-02,Purchase,RFQ,,UNVERIFIED,TBD,,,Confirm during authorized walkthrough
+10-03,Purchase,Vendor comparison,,UNVERIFIED,TBD,,,Confirm during authorized walkthrough
+10-04,Purchase,PO,,UNVERIFIED,TBD,,,Confirm during authorized walkthrough
+10-05,Purchase,Vendor bill,,UNVERIFIED,TBD,,,Confirm during authorized walkthrough
+10-06,Purchase,Returns,,UNVERIFIED,TBD,,,Confirm during authorized walkthrough
+11-01,Stores,GRN,,UNVERIFIED,TBD,,,Confirm during authorized walkthrough
+11-02,Stores,Stock ledger,,UNVERIFIED,TBD,,,Confirm during authorized walkthrough
+11-03,Stores,Issue,,UNVERIFIED,TBD,,,Confirm during authorized walkthrough
+11-04,Stores,Transfer,,UNVERIFIED,TBD,,,Confirm during authorized walkthrough
+11-05,Stores,Adjustment,,UNVERIFIED,TBD,,,Confirm during authorized walkthrough
+12-01,Construction,WBS,,UNVERIFIED,TBD,,,Confirm during authorized walkthrough
+12-02,Construction,BOQ,,UNVERIFIED,TBD,,,Confirm during authorized walkthrough
+12-03,Construction,Budget,,UNVERIFIED,TBD,,,Confirm during authorized walkthrough
+12-04,Construction,Work order,,UNVERIFIED,TBD,,,Confirm during authorized walkthrough
+12-05,Construction,DPR,,UNVERIFIED,TBD,,,Confirm during authorized walkthrough
+12-06,Construction,Measurements,,UNVERIFIED,TBD,,,Confirm during authorized walkthrough
+12-07,Construction,RA bill,,UNVERIFIED,TBD,,,Confirm during authorized walkthrough
+12-08,Construction,Retention,,UNVERIFIED,TBD,,,Confirm during authorized walkthrough
+13-01,HR,Employees,,UNVERIFIED,TBD,,,Confirm during authorized walkthrough
+13-02,HR,Attendance,,UNVERIFIED,TBD,,,Confirm during authorized walkthrough
+13-03,HR,Leave,,UNVERIFIED,TBD,,,Confirm during authorized walkthrough
+13-04,HR,Payroll,,UNVERIFIED,TBD,,,Confirm during authorized walkthrough
+13-05,HR,Payslip,,UNVERIFIED,TBD,,,Confirm during authorized walkthrough
+14-01,Partners,Broker onboarding,,UNVERIFIED,TBD,,,Confirm during authorized walkthrough
+14-02,Partners,Referral,,UNVERIFIED,TBD,,,Confirm during authorized walkthrough
+14-03,Partners,Commission,,UNVERIFIED,TBD,,,Confirm during authorized walkthrough
+14-04,Partners,Payout,,UNVERIFIED,TBD,,,Confirm during authorized walkthrough
+15-01,External,Customer portal,,UNVERIFIED,TBD,,,Confirm during authorized walkthrough
+15-02,External,Partner portal,,UNVERIFIED,TBD,,,Confirm during authorized walkthrough
+15-03,External,Tickets,,UNVERIFIED,TBD,,,Confirm during authorized walkthrough
+15-04,External,Documents,,UNVERIFIED,TBD,,,Confirm during authorized walkthrough
+16-01,Workflow,Approval configuration,,UNVERIFIED,TBD,,,Confirm during authorized walkthrough
+16-02,Workflow,Maker-checker,,UNVERIFIED,TBD,,,Confirm during authorized walkthrough
+16-03,Workflow,Escalation,,UNVERIFIED,TBD,,,Confirm during authorized walkthrough
+16-04,Workflow,Delegation,,UNVERIFIED,TBD,,,Confirm during authorized walkthrough
+17-01,Reporting,Dashboard,Home.aspx dashboard,OBSERVED,TBD,Local dashboard browser smoke test and aggregate checks,,Reference UI observed. End-to-end legacy behavior remains to verify.
+17-02,Reporting,CSV export,,UNVERIFIED,TBD,,,Confirm during authorized walkthrough
+17-03,Reporting,Excel export,,UNVERIFIED,TBD,,,Confirm during authorized walkthrough
+17-04,Reporting,PDF print,,UNVERIFIED,TBD,,,Confirm during authorized walkthrough
+17-05,Reporting,Scheduled reports,,UNVERIFIED,TBD,,,Confirm during authorized walkthrough
+18-01,System,Notification,,UNVERIFIED,TBD,,,Confirm during authorized walkthrough
+18-02,System,Backup,,UNVERIFIED,TBD,,,Confirm during authorized walkthrough
+18-03,System,Restore,,UNVERIFIED,TBD,,,Confirm during authorized walkthrough
+18-04,System,Activity history,,UNVERIFIED,TBD,,,Confirm during authorized walkthrough
