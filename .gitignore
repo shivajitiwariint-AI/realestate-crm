@@ -10,3 +10,4 @@ node_modules/
 *.mp4
 coverage/
 dist/
+.vercel/
