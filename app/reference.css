@@ -699,6 +699,16 @@
   .reference-workspace .platform-stack .platform-entitlements .entitlements { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
 
+/* Platform — clickable company rows */
+.reference-workspace .platform-companies tbody tr { cursor: pointer; }
+.reference-workspace .platform-companies tbody tr:hover { background: #f7fbfd; }
+.reference-workspace .platform-companies tbody tr.company-selected { background: #eefaf7; box-shadow: inset 3px 0 0 #14b8a6; }
+
+/* Platform — full-width companies page content */
+.reference-workspace:has(.platform-companies) .reference-content { max-width: none; }
+.reference-workspace .platform-companies .table-scroll { width: 100%; }
+.reference-workspace .platform-companies table { width: 100%; }
+
 /* Platform — companies & entitlements polish */
 .reference-workspace .platform-stats { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 14px; margin-bottom: 16px; }
 .reference-workspace .platform-stat { background: #fff; border: 1px solid var(--erp-border); border-top: 3px solid #14b8a6; border-radius: 12px; padding: 14px 16px; box-shadow: 0 4px 14px #152d4508; }
