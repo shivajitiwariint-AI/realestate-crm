@@ -407,7 +407,7 @@ export function ReferenceWorkspace({me,page,tabs,home,go,onCloseTab,busy,onCompa
       </div>
       <div className="reference-session">
         {me.companies.length>1?<select aria-label="Active company" value={me.companyId??''} disabled={busy} onChange={event=>onCompany(Number(event.target.value))}>
-            {me.companies.map(company=><option key={company.id} value={company.id}>{company.name}</option>)}
+            {me.platform&&<option value="">Platform administration</option>}{me.companies.map(company=><option key={company.id} value={company.id}>{company.name}</option>)}
           </select>:<span className="reference-company">{me.companies[0]?.name??'Platform administration'}</span>}
         <span className="reference-user" title={me.name}><span className="reference-avatar" aria-hidden="true">{me.name?.[0]??'U'}</span>
           <span className="reference-user-name">{me.name}</span></span>

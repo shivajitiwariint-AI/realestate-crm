@@ -695,6 +695,10 @@
   .reference-workspace .finance-donut { flex-wrap: wrap; }
 }
 
+/* Forms — dropdowns fill their field width */
+.reference-workspace :is(.legacy-fields,.record-form,.company-grid,.company-master) select { width: 100% !important; box-sizing: border-box; }
+.reference-workspace :is(.legacy-fields,.record-form,.company-grid,.company-master) label:has(select) { width: 100%; }
+
 /* CompanyMaster — padded companies list panel */
 .reference-workspace .company-list { padding: 18px 20px 14px; }
 .reference-workspace .company-list td, .reference-workspace .company-list th { padding: 11px 14px; }
