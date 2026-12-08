@@ -129,7 +129,7 @@
 .workspace-add > summary { display: block; list-style: none; border: 1px dashed #a8becf; padding-block: 7px; }
 .workspace-add > ul { z-index: 2; border-radius: 6px; }
 
-.reference-content { max-width: 1760px; min-width: 0; margin-inline: auto; padding: 21px clamp(13px, 1.8vw, 30px) 32px; }
+.reference-content { max-width: none; min-width: 0; margin-inline: auto; padding: 21px clamp(13px, 1.8vw, 30px) 32px; }
 .workspace-pane:not([hidden]) { animation: workspace-enter .23s ease-out both; }
 .reference-workspace .heading { align-items: flex-end; padding: 0; margin: 0 0 15px; gap: 12px; }
 .reference-workspace .heading h1, .dashboard-heading h1 { margin: 0; color: var(--erp-text); font-size: var(--erp-font-heading); font-weight: 400; letter-spacing: normal; }
@@ -390,7 +390,13 @@
 .legacy-editor-field .jodit-container { min-width: 0 !important; width: 100% !important; }
 .legacy-form .company-actions { margin-top: 5px; }
 .legacy-form .company-actions button { text-transform: none; }
-.account-form { max-width: 480px; }
+.account-form { max-width: none; }
+.account-form form { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; margin-top: 0; }
+.account-form form > div { grid-column: 1 / -1; }
+.account-form input { min-height: 52px; padding: 12px 14px; font-size: 15px; }
+@media (max-width: 900px) {
+  .account-form form { grid-template-columns: minmax(0,1fr); }
+}
 .account-form form { margin-top: 0; }
 .account-form input { min-height: 36px; padding: 6px 9px; border-radius: 6px; }
 .company-master :is(input,textarea):focus-visible, .record-form :is(input,textarea):focus-visible { outline-offset: 2px; }
@@ -705,7 +711,7 @@
 .reference-workspace .platform-companies tbody tr.company-selected { background: #eefaf7; box-shadow: inset 3px 0 0 #14b8a6; }
 
 /* Platform — full-width companies page content */
-.reference-workspace:has(.platform-companies) .reference-content { max-width: none; }
+/* Full width handled by .reference-content above */
 .reference-workspace .platform-companies .table-scroll { width: 100%; }
 .reference-workspace .platform-companies table { width: 100%; }
 
