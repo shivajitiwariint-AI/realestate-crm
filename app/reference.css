@@ -725,6 +725,10 @@
 .reference-workspace .platform-companies tbody tr:hover { background: #f7fbfd; }
 .reference-workspace .platform-companies tbody tr.company-selected { background: #eefaf7; box-shadow: inset 3px 0 0 #14b8a6; }
 
+/* Menus — first group dropdown always opens inward (never off-screen) */
+.reference-workspace .reference-nav > ul > li:first-child > details > ul { left: 0; right: auto; }
+.reference-workspace .reference-nav details > ul { max-width: calc(100vw - 24px); }
+
 /* Platform — full-width companies page content */
 /* Full width handled by .reference-content above */
 .reference-workspace .platform-companies .table-scroll { width: 100%; }

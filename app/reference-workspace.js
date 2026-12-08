@@ -421,7 +421,7 @@ export function ReferenceWorkspace({me,page,tabs,home,go,onCloseTab,busy,onCompa
       }
     }} onBlur={event=>{
       if (!event.currentTarget.contains(event.relatedTarget)) closeMenus(event.currentTarget);
-    }}><ul><MenuItems items={items} page={page} onNavigate={navigate} groupName={menuGroup}/></ul></nav>}
+    }}><ul><MenuItems items={items} page={page} onNavigate={navigate} groupName={menuGroup}/>{me.platform&&<><li><button type="button" data-page="entitlements" aria-current={page==='entitlements'?'page':undefined} onClick={()=>navigate('entitlements')}>Companies</button></li><li><button type="button" data-page="login-history" aria-current={page==='login-history'?'page':undefined} onClick={()=>navigate('login-history')}>Login History</button></li><li><button type="button" data-page="audit" aria-current={page==='audit'?'page':undefined} onClick={()=>navigate('audit')}>Audit History</button></li></>}</ul></nav>}
     <div className="workspace-strip">
       <nav ref={tabBar} className="workspace-tabs" aria-label="Open workspaces">
         {tabs.map(destination=><div className="workspace-tab" key={destination} data-active={destination===page}>
