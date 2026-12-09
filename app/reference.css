@@ -902,7 +902,7 @@
 .reference-login { display: block; padding: 0; background: radial-gradient(ellipse 55% 42% at 32% 18%, #0e749099, transparent 62%), radial-gradient(ellipse 48% 40% at 88% 96%, #0b2f5e99, transparent 65%), linear-gradient(150deg, #0b1e33 0%, #143754 58%, #0d3a3f 100%); }
 .reference-login .sign-in-layout { min-height: 100svh; height: auto; background: transparent; }
 .reference-login .sign-in-hero { min-height: 100svh; height: auto; overflow: visible; background: transparent; }
-.reference-login .sign-in-box { min-height: 100svh; height: auto; overflow: visible; background: linear-gradient(180deg, rgba(8,20,38,.78) 0%, rgba(6,16,30,.92) 100%); box-shadow: -12px 0 36px rgba(0,0,0,.22); border-left: 1px solid rgba(255,255,255,.08); backdrop-filter: blur(6px); }
+.reference-login .sign-in-box { min-height: 100svh; height: auto; overflow: visible; background: linear-gradient(180deg, #10243a 0%, #0b1e33 100%); box-shadow: -12px 0 36px rgba(0,0,0,.22); border-left: 1px solid rgba(255,255,255,.08); }
 .reference-login .landing-pricing { background: transparent; overflow: visible; }
 .reference-login .sign-in-box { padding-bottom: 90px; justify-content: flex-start; }
 .reference-login .landing-pricing { padding-bottom: 110px; }
