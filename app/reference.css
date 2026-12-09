@@ -774,6 +774,10 @@
 .reference-workspace .pill-created { background: #e0e7ff; color: #3730a3; border: 1px solid #818cf8; }
 .reference-workspace .payment-instructions { background: #eef5fa; border: 1px solid #cfdeec; border-radius: 10px; padding: 14px 16px; margin-bottom: 14px; }
 .reference-workspace .payment-instructions code { background: #0d2f52; color: #ffd166; padding: 2px 8px; border-radius: 6px; font-size: 13px; }
+.reference-workspace .subscription-home-card { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 14px; }
+.reference-workspace .subscription-home-main { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.reference-workspace .subscription-home-main h2 { margin: 0 0 4px; font-size: 16px; }
+.reference-workspace .subscription-home-main p { margin: 2px 0; }
 
 /* Menus — first group dropdown always opens inward (never off-screen) */
 .reference-workspace .reference-nav > ul > li:first-child > details > ul { left: 0; right: auto; }

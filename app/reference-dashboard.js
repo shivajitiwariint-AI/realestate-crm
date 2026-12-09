@@ -3,6 +3,7 @@
 import {useState} from 'react';
 import {can,modules} from '../lib/catalog.js';
 import {FinanceDonut,Load,ModuleBars,money,useLoad} from './workspace-ui.js';
+import {SUBSCRIPTION_PLANS,formatINR} from '../lib/subscription.js';
 
 const noticeStages=['Demand','Reminder1','Reminder2','Termination','R3','R4'];
 const countFormat=new Intl.NumberFormat('en-IN');
@@ -192,6 +193,24 @@ function DashboardMetrics({data}) {
   </dl>;
 }
 
+function SubscriptionCard({me,go}) {
+  const sub=me.subscription;
+  if(!sub) return null;
+  const label=sub.planLabel||SUBSCRIPTION_PLANS[sub.plan]?.label||sub.plan||'No subscription';
+  const pill=sub.status==='active'?'status-pill status-active':['expiring','grace'].includes(sub.status)?'status-pill pill-pending':'status-pill status-disabled';
+  return <section className="panel subscription-home-card" aria-label="Company subscription">
+    <div className="subscription-home-main">
+      <div>
+        <h2>Company subscription</h2>
+        <p><strong>{label}</strong>{sub.amountMinor?<> · {formatINR(sub.amountMinor)}</>:''}</p>
+        <p className="muted">{sub.startsAt?String(sub.startsAt).slice(0,10):'—'} to {sub.endsAt?String(sub.endsAt).slice(0,10):'—'}{sub.daysLeft!==null&&sub.daysLeft!==undefined?` · ${sub.daysLeft>=0?sub.daysLeft+' day(s) left':Math.abs(sub.daysLeft)+' day(s) overdue'}`:''}{sub.status==='grace'&&sub.graceDaysLeft!==null&&sub.graceDaysLeft!==undefined?` · Grace: ${sub.graceDaysLeft} day(s) left`:''}</p>
+      </div>
+      <span className={pill}>{sub.status}</span>
+    </div>
+    <button type="button" className="primary" onClick={()=>go('subscription')}>{sub.blocked||sub.status==='grace'?'Pay / Renew subscription':'View subscription'}</button>
+  </section>;
+}
+
 export function ReferenceDashboard({api,refresh,me,go}) {
   const [project,setProject]=useState('');
   const state=useLoad(api,'dashboard',refresh);
@@ -231,6 +250,7 @@ export function ReferenceDashboard({api,refresh,me,go}) {
           {writeBooking&&me.modules.includes('bookings')&&<button type="button" className="primary" onClick={()=>go('bookings-new')}>+ New booking</button>}
         </div>
       </div>
+      <SubscriptionCard me={me} go={go}/>
       <DashboardMetrics data={data}/>
       {(data.bookingVisible||data.demandVisible)&&<div className="dashboard-charts">
         {data.demandVisible&&<DashboardPanel title="Collection performance"><FinanceDonut collected={Number(collectedMinor)/100} outstanding={Number(outstandingMinor)/100} collectedLabel={headlineMoney(collectedMinor)} outstandingLabel={headlineMoney(outstandingMinor)}/></DashboardPanel>}
