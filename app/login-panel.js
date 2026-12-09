@@ -62,6 +62,7 @@ export function LoginPanel({busy,error,onSignIn}) {
   const [regBusy,setRegBusy]=useState(false);
   const [regError,setRegError]=useState('');
   const [plans,setPlans]=useState(subscriptionPlanList);
+  const [selectedPlan,setSelectedPlan]=useState('yearly');
   useEffect(()=>{fetch('/api/plans').then(r=>r.ok?r.json():null).then(d=>{if(d?.plans?.length)setPlans(d.plans);}).catch(()=>{});},[]);
   const submitRegister=async event=>{
     event.preventDefault();
@@ -110,7 +111,7 @@ export function LoginPanel({busy,error,onSignIn}) {
           <label>Admin email<input name="adminEmail" type="email" required maxLength={190} autoComplete="email"/></label>
           <label>Password<input name="adminPassword" type="password" required autoComplete="new-password"/></label>
           <label>Confirm password<input name="confirmPassword" type="password" required autoComplete="new-password"/></label>
-          <label>Subscription plan<select name="subscriptionPlan" defaultValue="yearly">{plans.map(plan=><option key={plan.key} value={plan.key}>{plan.label} — {formatINR(plan.amountMinor)}</option>)}</select></label>
+          <label>Subscription plan<select name="subscriptionPlan" value={selectedPlan} onChange={event=>setSelectedPlan(event.target.value)}>{plans.map(plan=><option key={plan.key} value={plan.key}>{plan.label} — {formatINR(plan.amountMinor)}</option>)}</select></label>
           <button className="sign-in-button" disabled={regBusy}>{regBusy?'Creating…':'Create company →'}</button>
           <p className="sign-in-switch">Already registered? <button type="button" onClick={()=>{setMode('login');setRegError('');}}>Sign in</button></p>
         </form>}
@@ -128,6 +129,36 @@ export function LoginPanel({busy,error,onSignIn}) {
             <button key={item} type="button" onClick={()=>setTool(item)}>{item}</button>)}
         </nav>
       </div>
+    </section>
+    <section className="landing-pricing" aria-label="Subscription plans">
+      <div className="landing-pricing-head">
+        <h2>Simple and flexible <span>subscription pricing</span></h2>
+        <p>One complete real-estate ERP for your company — projects, bookings, collections and reports. Choose monthly, 6 months or yearly.</p>
+      </div>
+      <div className="landing-plans">{plans.map(plan=>{
+        const popularKey=plans.reduce((best,plan)=>plan.months>(best?.months||0)?plan:best,null)?.key;
+        const popular=plan.key===popularKey;
+        const perMonth=plan.months?Math.round(plan.amountMinor/plan.months):plan.amountMinor;
+        const period=plan.months===1?'month':plan.months===6?'6 months':plan.months===12?'year':plan.months+' months';
+        const subLine=plan.months===1?'Flexible month-to-month access':plan.months===6?'Half-year access for growing builders':plan.months===12?'Full-year access for established builders':'For teams that need a custom period';
+        return <article key={plan.key} className={'landing-plan'+(popular?' popular':'')}>
+          {popular&&<span className="landing-plan-badge">Most popular</span>}
+          <h3>{plan.label}</h3>
+          <p className="landing-plan-sub">{subLine}</p>
+          <p className="landing-plan-price">{formatINR(plan.amountMinor)}<span> / {period}</span></p>
+          <p className="landing-plan-per">≈ {formatINR(perMonth)} / month</p>
+          <ul className="landing-plan-features">
+            <li>Complete ERP — 135 modules</li>
+            <li>Projects, towers &amp; units</li>
+            <li>Bookings, demands &amp; receipts</li>
+            <li>Maker-checker approvals</li>
+            <li>Users, roles &amp; audit history</li>
+            <li>Reports with Excel / CSV export</li>
+          </ul>
+          <button type="button" className={'landing-plan-cta'+(popular?' primary-cta':'')} onClick={()=>{setSelectedPlan(plan.key);setMode('register');setRegError('');window.scrollTo({top:0,behavior:'smooth'});}}>Create your company</button>
+        </article>;
+      })}</div>
+      <p className="landing-pricing-note">All plans include a 7-day grace period after expiry. Pay by UPI, bank transfer or online payment (when enabled). No access is lost during grace — renew anytime from your Subscription page.</p>
     </section>
     {tool&&<Calculator key={tool} tool={tool} onClose={()=>setTool(null)}/>}
     <footer className="reference-footer">
