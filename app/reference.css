@@ -61,6 +61,43 @@
 .sign-in-tools button { padding: 4px 1px; color: #dbe8f3; background: transparent; border: 0; font-size: 12px; }
 .sign-in-tools button:hover:not(:disabled) { color: #80e3dd; background: transparent; text-decoration: underline; transform: none; }
 .reference-footer { position: absolute; inset: auto 0 14px; text-align: center; color: #b5cbdc; font-size: 12px; }
+
+/* Medhavya footer badge — highlighted brand pill */
+.reference-login .reference-footer .medhavya-badge {
+  position: relative; overflow: hidden;
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 9px 22px; border-radius: 999px;
+  background: linear-gradient(135deg,#0d2f52 0%,#0e7c7b 100%);
+  color: #ffffff; font-size: 14px; font-weight: 600; letter-spacing: .4px;
+  border: 1px solid rgba(255,255,255,.35);
+  box-shadow: 0 8px 22px rgba(13,47,82,.45), 0 0 0 4px rgba(14,124,123,.18);
+  animation: medhavyaPulse 2.8s ease-in-out infinite, medhavyaFloat 3.6s ease-in-out infinite;
+}
+.reference-login .reference-footer .medhavya-badge::after {
+  content: ""; position: absolute; top: 0; bottom: 0; left: -80%;
+  width: 45%; transform: skewX(-20deg);
+  background: linear-gradient(90deg,transparent,rgba(255,255,255,.38),transparent);
+  animation: medhavyaShine 3.2s ease-in-out infinite;
+}
+.reference-login .reference-footer .medhavya-badge strong {
+  font-weight: 800; letter-spacing: .6px; text-transform: uppercase;
+  background: linear-gradient(90deg,#ffd166,#fff3c4,#ffd166,#ffb703);
+  background-size: 200% auto; -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; color: #ffd166;
+  animation: medhavyaShimmer 2.4s linear infinite;
+}
+@keyframes medhavyaPulse {
+  0%,100% { box-shadow: 0 8px 22px rgba(13,47,82,.45), 0 0 0 4px rgba(14,124,123,.18); }
+  50% { box-shadow: 0 8px 26px rgba(14,124,123,.55), 0 0 0 8px rgba(14,124,123,.12); }
+}
+@keyframes medhavyaFloat { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+@keyframes medhavyaShine { 0% { left: -80%; } 45%,100% { left: 130%; } }
+@keyframes medhavyaShimmer { to { background-position: 200% center; } }
+@media (prefers-reduced-motion: reduce) {
+  .reference-login .reference-footer .medhavya-badge,
+  .reference-login .reference-footer .medhavya-badge::after,
+  .reference-login .reference-footer .medhavya-badge strong { animation: none; }
+}
 .sign-in-tool { width: min(450px, calc(100% - 24px)); border: 1px solid var(--erp-border); border-radius: 10px; padding: 21px; color: var(--erp-text); animation: workspace-enter .2s ease-out; }
 .sign-in-tool::backdrop { background: #10243ab3; }
 .sign-in-tool output { color: var(--erp-teal-dark); font-weight: 700; }
@@ -724,6 +761,19 @@
 .reference-workspace .platform-companies tbody tr { cursor: pointer; }
 .reference-workspace .platform-companies tbody tr:hover { background: #f7fbfd; }
 .reference-workspace .platform-companies tbody tr.company-selected { background: #eefaf7; box-shadow: inset 3px 0 0 #14b8a6; }
+
+/* Subscriptions — pricing cards, forms and banners */
+.reference-workspace .subscription-plans { display: grid; grid-template-columns: repeat(auto-fit,minmax(180px,1fr)); gap: 12px; margin: 12px 0; }
+.reference-workspace .subscription-plan-card { background: #eef5fa; border: 1px solid #cfdeec; border-radius: 10px; padding: 14px; }
+.reference-workspace .subscription-plan-card strong { display: block; font-size: 15px; }
+.reference-workspace .subscription-plan-card span { display: block; font-size: 20px; font-weight: 700; color: #0d2f52; margin: 4px 0; }
+.reference-workspace .subscription-plan-card.current { background: #d9efe8; border-color: #0e7c7b; box-shadow: inset 0 0 0 2px #0e7c7b; }
+.reference-workspace .subscription-form { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(220px,100%),1fr)); gap: 12px; }
+.reference-workspace .subscription-banner { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+.reference-workspace .pill-pending { background: #fef3c7; color: #92400e; border: 1px solid #f59e0b; }
+.reference-workspace .pill-created { background: #e0e7ff; color: #3730a3; border: 1px solid #818cf8; }
+.reference-workspace .payment-instructions { background: #eef5fa; border: 1px solid #cfdeec; border-radius: 10px; padding: 14px 16px; margin-bottom: 14px; }
+.reference-workspace .payment-instructions code { background: #0d2f52; color: #ffd166; padding: 2px 8px; border-radius: 6px; font-size: 13px; }
 
 /* Menus — first group dropdown always opens inward (never off-screen) */
 .reference-workspace .reference-nav > ul > li:first-child > details > ul { left: 0; right: auto; }

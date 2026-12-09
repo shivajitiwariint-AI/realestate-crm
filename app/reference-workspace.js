@@ -316,11 +316,12 @@ function buildNavigation(){
   addLinks(['Email / SMS'],[['demand_notices','Demand & Reminder Log']]);
   addLinks(['Set Master','Set Up'],[['tasks','Tasks & Reminders']]);
   addLinks(['Set Master'],[['entitlements','Companies']]);
+  addLinks(['Set Master'],[['subscription','Subscription']]);
   return roots;
 }
 const navigation=buildNavigation();
 const legacyLabels=new Map(legacyData.menu.map(item=>[item.href,item.label]));
-const tabTitles={dashboard:'Dashboard',platform:'Company setup',entitlements:'Companies','login-history':'Login History','bookings-new':'New booking','receipts-new':'Payment receipt',users:'User access',audit:'Audit history',password:'Change password'};
+const tabTitles={dashboard:'Dashboard',subscription:'Subscription',platform:'Company setup',entitlements:'Companies','login-history':'Login History','bookings-new':'New booking','receipts-new':'Payment receipt',users:'User access',audit:'Audit history',password:'Change password'};
 const workspaceShortcuts=['bookings-new','receipts-new','customers','projects','units','report-collection-summary','platform','entitlements','users'];
 
 function describePage(page) {
@@ -369,7 +370,7 @@ export function ReferenceWorkspace({me,page,tabs,home,go,onCloseTab,busy,onCompa
   },[page]);
   const available=new Set(me.modules);
   available.add('password');available.add('login-history');
-  if (me.companyId) available.add('dashboard');
+  if (me.companyId) { available.add('dashboard'); available.add('subscription'); }
   if (can(me.role,'write')) {
     for (const module of ['bookings','receipts']) {
       if (available.has(module)) available.add(module+'-new');
@@ -384,7 +385,7 @@ export function ReferenceWorkspace({me,page,tabs,home,go,onCloseTab,busy,onCompa
     if (spec.requires.every(module=>available.has(module))) available.add('report-'+key);
   }
   if (me.platform) {
-    const platformPages=new Set(['dashboard','platform','entitlements','users','audit','login-history','password']);
+    const platformPages=new Set(['dashboard','platform','entitlements','users','audit','login-history','password','subscription']);
     for (const pageKey of [...available]) if (!platformPages.has(pageKey)&&!pageKey.startsWith('report-')) available.delete(pageKey);
   }
   const items=visibleItems(navigation,available);

@@ -2,6 +2,7 @@
 
 import {useEffect,useRef,useState} from 'react';
 import {siteName} from '../lib/brand.js';
+import {subscriptionPlanList,formatINR} from '../lib/subscription.js';
 
 const units={
   'Square feet':0.09290304,
@@ -60,10 +61,12 @@ export function LoginPanel({busy,error,onSignIn}) {
   const [mode,setMode]=useState('login');
   const [regBusy,setRegBusy]=useState(false);
   const [regError,setRegError]=useState('');
+  const [plans,setPlans]=useState(subscriptionPlanList);
+  useEffect(()=>{fetch('/api/plans').then(r=>r.ok?r.json():null).then(d=>{if(d?.plans?.length)setPlans(d.plans);}).catch(()=>{});},[]);
   const submitRegister=async event=>{
     event.preventDefault();
     const f=Object.fromEntries(new FormData(event.currentTarget));
-    const payload={name:f.companyName,code:f.code,address1:f.address1,city:f.city||'',adminName:f.adminName,adminEmail:f.adminEmail,adminPassword:f.adminPassword,confirmPassword:f.confirmPassword};
+    const payload={name:f.companyName,code:f.code,address1:f.address1,city:f.city||'',adminName:f.adminName,adminEmail:f.adminEmail,adminPassword:f.adminPassword,confirmPassword:f.confirmPassword,subscriptionPlan:f.subscriptionPlan||'monthly'};
     setRegBusy(true);setRegError('');
     try{
       const res=await fetch('/api/register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
@@ -107,6 +110,7 @@ export function LoginPanel({busy,error,onSignIn}) {
           <label>Admin email<input name="adminEmail" type="email" required maxLength={190} autoComplete="email"/></label>
           <label>Password<input name="adminPassword" type="password" required autoComplete="new-password"/></label>
           <label>Confirm password<input name="confirmPassword" type="password" required autoComplete="new-password"/></label>
+          <label>Subscription plan<select name="subscriptionPlan" defaultValue="yearly">{plans.map(plan=><option key={plan.key} value={plan.key}>{plan.label} — {formatINR(plan.amountMinor)}</option>)}</select></label>
           <button className="sign-in-button" disabled={regBusy}>{regBusy?'Creating…':'Create company →'}</button>
           <p className="sign-in-switch">Already registered? <button type="button" onClick={()=>{setMode('login');setRegError('');}}>Sign in</button></p>
         </form>}
@@ -127,7 +131,7 @@ export function LoginPanel({busy,error,onSignIn}) {
     </section>
     {tool&&<Calculator key={tool} tool={tool} onClose={()=>setTool(null)}/>}
     <footer className="reference-footer">
-      <span>A Medhavya product</span>
+      <span className="medhavya-badge">Product of <strong>Medhavya</strong></span>
     </footer>
   </main>;
 }
