@@ -60,7 +60,8 @@
 .sign-in-tools { display: flex; flex-wrap: wrap; justify-content: center; gap: 5px 12px; margin-top: 16px; }
 .sign-in-tools button { padding: 4px 1px; color: #dbe8f3; background: transparent; border: 0; font-size: 12px; }
 .sign-in-tools button:hover:not(:disabled) { color: #80e3dd; background: transparent; text-decoration: underline; transform: none; }
-.reference-footer { position: absolute; inset: auto 0 14px; text-align: center; color: #b5cbdc; font-size: 12px; }
+.reference-footer { position: fixed; inset: auto 0 14px; text-align: center; color: #b5cbdc; font-size: 12px; z-index: 30; pointer-events: none; }
+.reference-footer .medhavya-badge { pointer-events: auto; }
 
 /* Medhavya footer badge — highlighted brand pill */
 .reference-login .reference-footer .medhavya-badge {
@@ -518,14 +519,14 @@
   .reference-login .sign-in-hero-title { font-size: 33px; }
 }
 
-/* Login colours — match inner pages (deep navy + teal) */
-.reference-login { background: #0b1e33; }
-.reference-login .sign-in-hero { background: radial-gradient(ellipse 55% 42% at 32% 18%, #0e749099, transparent 62%), radial-gradient(ellipse 48% 40% at 88% 96%, #0b2f5e99, transparent 65%), linear-gradient(150deg, #0b1e33 0%, #143754 58%, #0d3a3f 100%); }
+/* Login colours — one unified page background (no separate section backgrounds) */
+.reference-login { background: radial-gradient(ellipse 55% 42% at 32% 18%, #0e749099, transparent 62%), radial-gradient(ellipse 48% 40% at 88% 96%, #0b2f5e99, transparent 65%), linear-gradient(150deg, #0b1e33 0%, #143754 58%, #0d3a3f 100%); }
+.reference-login .sign-in-hero { background: transparent; }
 .reference-login .sign-in-brand-accent { color: #56d9ce; }
 .reference-login .sign-in-badge { border: 1px solid #14b8a659; background: #14b8a614; color: #8fd6cf; }
 .reference-login .sign-in-badge-dot { background: #14b8a6; box-shadow: 0 0 0 4px #14b8a626; }
 .reference-login .sign-in-hero-title span { color: #56d9ce; }
-.reference-login .sign-in-box { background: linear-gradient(180deg, #10243a, #0b1e33); }
+.reference-login .sign-in-box { background: transparent; box-shadow: none; }
 .reference-login .sign-in-subtitle span { color: #56d9ce; }
 .reference-login .sign-in-form input:focus { border-color: #087f83; box-shadow: 0 0 0 4px #087f8326; }
 .reference-login .sign-in-form .sign-in-button { background: linear-gradient(90deg, #0b8c90, #06696f); box-shadow: 0 10px 22px #087f8338; }
@@ -597,12 +598,12 @@
   .reference-login .sign-in-tools button:nth-of-type(3) { grid-column: auto; }
 }
 
-/* Login hero circles — static, full (no cut-off) */
-@keyframes login-glow-float { from { opacity: .75; transform: translate(0,0) scale(1); } to { opacity: 1; transform: translate(-46px,34px) scale(1.14); } }
-@keyframes login-ring-spin { from { transform: rotate(0deg) scale(1); } 50% { transform: rotate(180deg) scale(1.07); } to { transform: rotate(360deg) scale(1); } }
+/* Login hero circles — centered, animated, full (no cut-off) */
+@keyframes login-glow-float { from { opacity: .72; transform: translate(-50%,-50%) scale(1); } to { opacity: 1; transform: translate(-50%,-50%) scale(1.12); } }
+@keyframes login-ring-spin { from { transform: translate(-50%,-50%) rotate(0deg) scale(1); } 50% { transform: translate(-50%,-50%) rotate(180deg) scale(1.06); } to { transform: translate(-50%,-50%) rotate(360deg) scale(1); } }
 .reference-login .sign-in-hero { overflow: visible; }
-.reference-login .sign-in-hero::before { animation: none; }
-.reference-login .sign-in-hero::after { border: 2px solid #56d9ce22; animation: none; }
+.reference-login .sign-in-hero::before { top: 50%; left: 50%; right: auto; bottom: auto; width: min(560px,70vw); height: min(560px,70vw); animation: login-glow-float 9s ease-in-out infinite alternate; }
+.reference-login .sign-in-hero::after { top: 50%; left: 50%; right: auto; bottom: auto; width: min(340px,42vw); height: min(340px,42vw); border: 2px dashed #56d9ce38; border-top-color: #56d9ce99; animation: login-ring-spin 42s linear infinite; }
 @media (prefers-reduced-motion: reduce) {
   .reference-login .sign-in-hero::before, .reference-login .sign-in-hero::after, .reference-login .sign-in-hero-copy > *, .reference-login .sign-in-box { animation: none; }
 }
@@ -649,12 +650,12 @@
 .reference-login .sign-in-register-form { gap: 10px; }
 .reference-login .sign-in-register-form input { height: 44px; }
 
-/* Login — compact height, managed empty space, Super Admin demo card */
-.reference-login { display: grid; place-items: center; padding: 28px 0; }
-.reference-login .sign-in-layout { height: min(880px, calc(100svh - 56px)); min-height: 0; }
-.reference-login .sign-in-hero { min-height: 0; height: 100%; padding: 34px clamp(32px,4.5vw,72px) 40px; }
+/* Login — full-height one-page layout (no internal scroll / no cutoff) */
+.reference-login { display: block; padding: 0; }
+.reference-login .sign-in-layout { min-height: 100svh; height: auto; }
+.reference-login .sign-in-hero { min-height: 100svh; height: auto; padding: 34px clamp(32px,4.5vw,72px) 40px; overflow: visible; }
 .reference-login .sign-in-hero-copy { gap: 18px; }
-.reference-login .sign-in-box { height: 100%; overflow-y: auto; padding: 30px clamp(26px,2.6vw,42px) 28px; }
+.reference-login .sign-in-box { min-height: 100svh; height: auto; overflow: visible; padding: 30px clamp(26px,2.6vw,42px) 28px; }
 .reference-login .sign-in-box-brand { margin: 0 0 18px; }
 .reference-login .sign-in-subtitle { margin-bottom: 18px; }
 .reference-login .sign-in-demo { margin-top: 16px; }
@@ -665,9 +666,9 @@
 .reference-login .sign-in-register-form input { height: 40px; }
 @media (max-width: 900px) {
   .reference-login { display: block; padding: 0; }
-  .reference-login .sign-in-layout { height: auto; }
-  .reference-login .sign-in-hero { height: auto; }
-  .reference-login .sign-in-box { height: auto; overflow-y: visible; }
+  .reference-login .sign-in-layout { min-height: 0; height: auto; }
+  .reference-login .sign-in-hero { min-height: 0; height: auto; overflow: visible; }
+  .reference-login .sign-in-box { min-height: 0; height: auto; overflow: visible; }
 }
 .reference-login .sign-in-demo button { min-height: 50px; padding: 10px 14px; }
 .reference-login .sign-in-form { gap: 13px; }
@@ -807,8 +808,8 @@
 .reference-login .landing-pricing-note { text-align: center; color: #8fa9bf; font-size: 13px; max-width: 760px; margin: 26px auto 0; }
 @media (max-width: 900px) { .reference-login .landing-pricing { padding-top: 40px; } }
 
-/* Landing pricing — redesigned (same background family as the hero sidebar) */
-.reference-login .landing-pricing { position: relative; overflow: hidden; background: radial-gradient(ellipse 55% 42% at 32% 18%, #0e749099, transparent 62%), radial-gradient(ellipse 48% 40% at 88% 96%, #0b2f5e99, transparent 65%), linear-gradient(150deg, #0b1e33 0%, #143754 58%, #0d3a3f 100%); }
+/* Landing pricing — same single-page background */
+.reference-login .landing-pricing { position: relative; overflow: visible; background: transparent; }
 .reference-login .landing-pricing-head { max-width: 920px; margin-bottom: 44px; }
 .reference-login .landing-eyebrow { display: inline-block; color: #2ee6a8; border: 1px solid rgba(46,230,168,.45); background: rgba(46,230,168,.08); border-radius: 999px; padding: 5px 14px; font-size: 12px; font-weight: 700; letter-spacing: 1.6px; text-transform: uppercase; margin: 0 0 16px; }
 .reference-login .landing-pricing-head h2 { font-size: clamp(30px,3.6vw,44px); line-height: 1.15; letter-spacing: -.4px; }
@@ -895,8 +896,19 @@
 @media (max-width: 900px) {
   .reference-workspace .platform-stats { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
-/* Landing — full-height hero sidebar (full viewport, no added scroll) */
-.reference-login { display: block; padding: 0; }
-.reference-login .sign-in-layout { height: 100svh; min-height: 0; }
-@media (max-width: 900px) { .reference-login .sign-in-layout { height: auto; } }
+/* Landing — one page, one background, full content (no cutoff) */
+.reference-login { display: block; padding: 0; background: radial-gradient(ellipse 55% 42% at 32% 18%, #0e749099, transparent 62%), radial-gradient(ellipse 48% 40% at 88% 96%, #0b2f5e99, transparent 65%), linear-gradient(150deg, #0b1e33 0%, #143754 58%, #0d3a3f 100%); }
+.reference-login .sign-in-layout { min-height: 100svh; height: auto; background: transparent; }
+.reference-login .sign-in-hero { min-height: 100svh; height: auto; overflow: visible; background: transparent; }
+.reference-login .sign-in-box { min-height: 100svh; height: auto; overflow: visible; background: transparent; box-shadow: none; border-left: 0; }
+.reference-login .landing-pricing { background: transparent; overflow: visible; }
+.reference-login .sign-in-box { padding-bottom: 90px; justify-content: flex-start; }
+.reference-login .landing-pricing { padding-bottom: 110px; }
+.reference-login .reference-footer { position: fixed; left: 0; right: 0; bottom: 14px; text-align: center; z-index: 30; pointer-events: none; }
+.reference-login .reference-footer .medhavya-badge { pointer-events: auto; }
+@media (max-width: 900px) {
+  .reference-login .sign-in-layout { min-height: 0; height: auto; }
+  .reference-login .sign-in-hero { min-height: 0; overflow: visible; }
+  .reference-login .sign-in-box { min-height: 0; overflow: visible; border-top: 0; padding-bottom: 70px; }
+}
 
