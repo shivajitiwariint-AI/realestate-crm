@@ -132,6 +132,7 @@ export function LoginPanel({busy,error,onSignIn}) {
     </section>
     <section className="landing-pricing" aria-label="Subscription plans">
       <div className="landing-pricing-head">
+        <p className="landing-eyebrow">Subscription plans</p>
         <h2>Simple and flexible <span>subscription pricing</span></h2>
         <p>One complete real-estate ERP for your company — projects, bookings, collections and reports. Choose monthly, 6 months or yearly.</p>
       </div>
@@ -155,10 +156,14 @@ export function LoginPanel({busy,error,onSignIn}) {
             <li>Users, roles &amp; audit history</li>
             <li>Reports with Excel / CSV export</li>
           </ul>
-          <button type="button" className={'landing-plan-cta'+(popular?' primary-cta':'')} onClick={()=>{setSelectedPlan(plan.key);setMode('register');setRegError('');window.scrollTo({top:0,behavior:'smooth'});}}>Create your company</button>
+          <button type="button" className={'landing-plan-cta'+(popular?' primary-cta':'')} onClick={()=>{setSelectedPlan(plan.key);setMode('register');setRegError('');window.scrollTo({top:0,behavior:'smooth'});}}>Create your company →</button>
         </article>;
       })}</div>
-      <p className="landing-pricing-note">All plans include a 7-day grace period after expiry. Pay by UPI, bank transfer or online payment (when enabled). No access is lost during grace — renew anytime from your Subscription page.</p>
+      <div className="landing-trust">
+        <div><strong>7-day grace period</strong><span>Access continues briefly after expiry — no data loss.</span></div>
+        <div><strong>UPI, bank transfer or online</strong><span>Pay how your team prefers; Super Admin confirms instantly.</span></div>
+        <div><strong>Renew anytime</strong><span>From your Subscription page — renewal stacks on your current period.</span></div>
+      </div>
     </section>
     {tool&&<Calculator key={tool} tool={tool} onClose={()=>setTool(null)}/>}
     <footer className="reference-footer">
