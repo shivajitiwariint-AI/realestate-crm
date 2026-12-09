@@ -806,8 +806,8 @@
 .reference-login .landing-pricing-note { text-align: center; color: #8fa9bf; font-size: 13px; max-width: 760px; margin: 26px auto 0; }
 @media (max-width: 900px) { .reference-login .landing-pricing { padding-top: 40px; } }
 
-/* Landing pricing — redesigned */
-.reference-login .landing-pricing { position: relative; overflow: hidden; background: radial-gradient(ellipse 640px 320px at 50% -40px, rgba(46,230,168,.14), transparent 65%), radial-gradient(ellipse 520px 300px at 88% 110%, rgba(45,140,255,.10), transparent 60%), linear-gradient(180deg, rgba(5,11,24,0) 0%, rgba(10,28,48,.97) 20%, #0a1c30 100%); }
+/* Landing pricing — redesigned (same background family as the hero sidebar) */
+.reference-login .landing-pricing { position: relative; overflow: hidden; background: radial-gradient(ellipse 55% 42% at 32% 18%, #0e749099, transparent 62%), radial-gradient(ellipse 48% 40% at 88% 96%, #0b2f5e99, transparent 65%), linear-gradient(150deg, #0b1e33 0%, #143754 58%, #0d3a3f 100%); }
 .reference-login .landing-pricing-head { max-width: 920px; margin-bottom: 44px; }
 .reference-login .landing-eyebrow { display: inline-block; color: #2ee6a8; border: 1px solid rgba(46,230,168,.45); background: rgba(46,230,168,.08); border-radius: 999px; padding: 5px 14px; font-size: 12px; font-weight: 700; letter-spacing: 1.6px; text-transform: uppercase; margin: 0 0 16px; }
 .reference-login .landing-pricing-head h2 { font-size: clamp(30px,3.6vw,44px); line-height: 1.15; letter-spacing: -.4px; }
@@ -894,4 +894,8 @@
 @media (max-width: 900px) {
   .reference-workspace .platform-stats { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
+/* Landing — full-height hero sidebar (full viewport, no added scroll) */
+.reference-login { display: block; padding: 0; }
+.reference-login .sign-in-layout { height: 100svh; min-height: 0; }
+@media (max-width: 900px) { .reference-login .sign-in-layout { height: auto; } }
 
